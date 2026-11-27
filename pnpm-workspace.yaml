@@ -1,0 +1,16 @@
+minimumReleaseAgeExcludePrune: true
+minimumReleaseAgeExclude:
+   - "@zayne-labs/*"
+
+strictDepBuilds: false
+
+permissions:
+   "@tanstack/devtools-vite":
+      build: false
+      skills: true
+   "@tanstack/react-router":
+      build: false
+      skills: true
+   "@tanstack/react-start":
+      build: false
+      skills: true
