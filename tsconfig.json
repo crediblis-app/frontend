@@ -1,11 +1,11 @@
 {
-	"extends": ["@zayne-labs/tsconfig/bundler/dom"],
+	"extends": ["@zayne-labs/tsconfig/bundler/tanstack-start"],
 
 	"compilerOptions": {
 		"paths": {
 			"@/*": ["./src/*"]
 		},
-		"types": ["node", "vite/client"]
+		"types": ["node"]
 	},
 
 	"include": ["**/*.ts", "**/*.tsx"],

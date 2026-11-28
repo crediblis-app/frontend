@@ -12,7 +12,7 @@ export default zayne({
 		refresh: false,
 	},
 	tailwindcssBetter: {
-		settings: { entryPoint: "src/tailwind.css" },
+		settings: { entryPoint: "tailwind.css" },
 	},
 	tanstack: {
 		router: true,

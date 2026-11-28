@@ -1,3 +1,5 @@
+/// <reference types="vite/client" />
+
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import type { QueryClient } from "@tanstack/react-query";
 import { ReactQueryDevtoolsPanel } from "@tanstack/react-query-devtools";
@@ -6,9 +8,12 @@ import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { Toaster } from "sonner";
 import fontsCss from "@/assets/css/fonts.css?url";
 import poppinsRegularFont from "@/assets/fonts/poppins_5.3.0_latin-400-normal.woff2?url";
-import appCss from "@/tailwind.css?url";
+import appCss from "../../tailwind.css?url";
+import { ErrorPage } from "./-components/ErrorPage";
+import { NotFoundPage } from "./-components/NotFound";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+	errorComponent: ErrorPage,
 	head: () => ({
 		links: [
 			// == Preload the body weight so text doesn't wait on the stylesheet to discover it
@@ -29,10 +34,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 			{ title: "Crediblis - Trusted home healthcare" },
 		],
 	}),
-	shellComponent: RootDocument,
+	notFoundComponent: NotFoundPage,
+	shellComponent: RootShellPage,
 });
 
-function RootDocument(props: { children: React.ReactNode }) {
+function RootShellPage(props: { children: React.ReactNode }) {
 	const { children } = props;
 
 	return (
@@ -43,6 +49,7 @@ function RootDocument(props: { children: React.ReactNode }) {
 
 			<body className="isolate flex min-h-svh flex-col">
 				{children}
+
 				<Toaster richColors={true} />
 				<TanStackDevtools
 					config={{ position: "bottom-right" }}

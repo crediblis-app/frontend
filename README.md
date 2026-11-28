@@ -33,17 +33,17 @@ A pre-commit hook (Husky + lint-staged) runs type-check, ESLint and Knip. CI run
 
 ## Project structure
 
-```
+```md
 src/
-├─ pages/            File-based routes
-│  ├─ -components/   Page-level pieces: Main, NotFound, ErrorPage
-│  ├─ _home/         Public pages, server-rendered (/)
-│  ├─ auth/          Sign in / sign up, client-only
-│  └─ dashboard/     admin, patient and pro dashboards, client-only
-├─ components/       App-wide UI (ui/, animated/, common/, icons/)
-├─ lib/              Utilities and React Query setup
-├─ assets/           Fonts, images, font-face CSS
-└─ tailwind.css      Theme tokens and base styles
+├─ pages/ File-based routes
+│ ├─ -components/ Page-level pieces: Main, NotFound, ErrorPage
+│ ├─ _home/ Public pages, server-rendered (/)
+│ ├─ auth/ Sign in / sign up, client-only
+│ └─ dashboard/ admin, patient and pro dashboards, client-only
+├─ components/ App-wide UI (ui/, animated/, common/, icons/)
+├─ lib/ Utilities and React Query setup
+├─ assets/ Fonts, images, font-face CSS
+└─ tailwind.css Theme tokens and base styles
 ```
 
 ## Conventions

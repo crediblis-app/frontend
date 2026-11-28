@@ -1,3 +1,7 @@
+/* eslint-disable react-you-might-not-need-an-effect/no-event-handler */
+/* eslint-disable unicorn/prefer-options-parameter */
+/* eslint-disable react-you-might-not-need-an-effect/no-adjust-state-on-prop-change */
+/* eslint-disable react-you-might-not-need-an-effect/no-derived-state */
 /* eslint-disable unicorn/prefer-promise-try */
 /* eslint-disable react/set-state-in-effect */
 "use client";

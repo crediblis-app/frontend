@@ -13,8 +13,9 @@ function NotFoundPage() {
 				py-16 text-center"
 		>
 			<div
-				className="grid size-20 place-items-center rounded-[24px] border border-crediblis-teal-normal/15
-					bg-crediblis-white shadow-[0_18px_40px_-16px_hsl(180,73%,38%,0.35)]"
+				className="grid size-20 place-items-center rounded-[24px] border
+					border-crediblis-teal-normal/15 bg-crediblis-white
+					shadow-[0_18px_40px_-16px_hsl(180,73%,38%,0.35)]"
 			>
 				<svg viewBox="0 0 48 48" className="size-11" fill="none" aria-hidden="true">
 					<path
@@ -32,13 +33,16 @@ function NotFoundPage() {
 
 			<div className="flex max-w-[420px] flex-col items-center gap-3">
 				<span
-					className="rounded-full border border-crediblis-teal-normal/20 bg-crediblis-white px-3 py-1 text-[12px] font-medium
-						text-crediblis-teal-normal"
+					className="rounded-full border border-crediblis-teal-normal/20 bg-crediblis-white px-3 py-1
+						text-[12px] font-medium text-crediblis-teal-normal"
 				>
 					Error 404
 				</span>
 
-				<h1 className="text-[28px] leading-tight font-semibold tracking-tight text-balance md:text-[34px]">
+				<h1
+					className="text-[28px] leading-tight font-semibold tracking-tight text-balance
+						md:text-[34px]"
+				>
 					We couldn&apos;t find that page
 				</h1>
 

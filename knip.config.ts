@@ -6,7 +6,7 @@ export default zayne({
 			// == Loaded by name by the `@monicon/vite` plugin, not imported
 			"monicon.config.ts",
 			// == Imported with `?url` in __root.tsx, which Knip can't follow
-			"src/tailwind.css!",
+			"tailwind.css!",
 			"src/assets/css/fonts.css!",
 			// == File-based routes are discovered by the TanStack Start plugin, not imported
 			"src/pages/**/*.tsx!",

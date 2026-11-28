@@ -8,13 +8,13 @@ function BrandMark() {
 		<div className="relative grid size-20 place-items-center">
 			<span
 				aria-hidden="true"
-				className="absolute inset-0 animate-ripple rounded-[24px] border border-crediblis-teal-normal/40
-					motion-reduce:hidden"
+				className="absolute inset-0 animate-ripple rounded-[24px] border
+					border-crediblis-teal-normal/40"
 			/>
 			<span
 				aria-hidden="true"
-				className="absolute inset-0 animate-ripple rounded-[24px] border border-crediblis-teal-normal/40
-					[animation-delay:1.2s] motion-reduce:hidden"
+				className="absolute inset-0 animate-ripple rounded-[24px] border
+					border-crediblis-teal-normal/40 delay-[1.2s]"
 			/>
 
 			<div
@@ -54,7 +54,10 @@ function BrandLoader(props: { children: React.ReactNode; className?: string }) {
 			<BrandMark />
 
 			<div className="flex flex-col items-center gap-2">
-				<p className="text-[28px] leading-none font-semibold tracking-tight text-crediblis-grey-dark-hover">
+				<p
+					className="text-[28px] leading-none font-semibold tracking-tight
+						text-crediblis-grey-dark-hover"
+				>
 					Crediblis
 				</p>
 				{children}

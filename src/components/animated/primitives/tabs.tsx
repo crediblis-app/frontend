@@ -1,5 +1,5 @@
+/* eslint-disable react-you-might-not-need-an-effect/no-external-store-subscription */
 /* eslint-disable react-you-might-not-need-an-effect/no-event-handler */
-/* eslint-disable react-you-might-not-need-an-effect/no-derived-state */
 /* eslint-disable react-you-might-not-need-an-effect/no-chain-state-updates */
 /* eslint-disable react-hooks/preserve-manual-memoization */
 /* eslint-disable react/no-unstable-default-props */

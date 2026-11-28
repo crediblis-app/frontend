@@ -15,7 +15,7 @@ const useIsMobile = (options: { enable?: boolean; mobileBreakpoint?: number }) =
 
 		const cleanup = on(mql, "change", onChange);
 
-		// eslint-disable-next-line react/set-state-in-effect
+		// eslint-disable-next-line react/set-state-in-effect, react-you-might-not-need-an-effect/no-external-store-subscription
 		onChange();
 
 		return () => cleanup();
