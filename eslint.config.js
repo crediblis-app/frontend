@@ -8,9 +8,7 @@ export default zayne({
 			"eslint-comments/require-description": "off",
 		},
 	},
-	react: {
-		refresh: false,
-	},
+	react: true,
 	tailwindcssBetter: {
 		settings: { entryPoint: "tailwind.css" },
 	},

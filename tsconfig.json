@@ -1,5 +1,5 @@
 {
-	"extends": ["@zayne-labs/tsconfig/bundler/tanstack-start"],
+	"extends": ["@zayne-labs/tsconfig/bundler"],
 
 	"compilerOptions": {
 		"paths": {
