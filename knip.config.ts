@@ -15,7 +15,12 @@ export default zayne({
 		],
 
 		// TODO - Remove once the backend API client is wired up
-		ignoreDependencies: ["@zayne-labs/callapi", "@zayne-labs/callapi-plugins", "zod"],
+		ignoreDependencies: [
+			"@zayne-labs/callapi",
+			"@zayne-labs/callapi-plugins",
+			"zod",
+			"@hookform/resolvers",
+		],
 
 		ignoreExportsUsedInFile: true,
 

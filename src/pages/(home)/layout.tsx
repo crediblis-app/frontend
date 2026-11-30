@@ -1,7 +1,7 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
 
 // == Marketing and care-type pages: server-rendered (default `ssr: true`) for SEO
-export const Route = createFileRoute("/_home")({
+export const Route = createFileRoute("/(home)")({
 	component: HomeLayout,
 });
 

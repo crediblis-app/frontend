@@ -6,7 +6,7 @@ import { createRootRouteWithContext, HeadContent, Scripts } from "@tanstack/reac
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { Toaster } from "sonner";
 import fontsCss from "@/assets/css/fonts.css?url";
-import poppinsRegularFont from "@/assets/fonts/poppins_5.3.0_latin-400-normal.woff2?url";
+import poppinsFont from "@/assets/fonts/poppins_variable_wght-normal.woff2?url";
 import { ReactQueryDevtoolsPlugin } from "@/lib/react-query/devtools";
 import appCss from "../../tailwind.css?url";
 import { ErrorPage } from "./-components/ErrorPage";
@@ -16,11 +16,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 	errorComponent: ErrorPage,
 	head: () => ({
 		links: [
-			// == Preload the body weight so text doesn't wait on the stylesheet to discover it
+			// == Preload the font so text doesn't wait on the stylesheet to discover it
 			{
 				as: "font",
 				crossOrigin: "anonymous",
-				href: poppinsRegularFont,
+				href: poppinsFont,
 				rel: "preload",
 				type: "font/woff2",
 			},

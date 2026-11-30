@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Main } from "@/pages/-components/Main";
 
-export const Route = createFileRoute("/dashboard/pro/")({
+export const Route = createFileRoute("/(protected)/dashboard/pro/")({
 	component: ProfessionalHomePage,
 });
 

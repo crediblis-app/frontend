@@ -9,22 +9,26 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './pages/__root'
-import { Route as HomeLayoutRouteImport } from './pages/_home/layout'
+import { Route as homeLayoutRouteImport } from './pages/(home)/layout'
+import { Route as protectedLayoutRouteImport } from './pages/(protected)/layout'
 import { Route as AuthLayoutRouteImport } from './pages/auth/layout'
-import { Route as DashboardLayoutRouteImport } from './pages/dashboard/layout'
-import { Route as HomePageRouteImport } from './pages/_home/page'
-import { Route as DashboardPageRouteImport } from './pages/dashboard/page'
-import { Route as DashboardAdminLayoutRouteImport } from './pages/dashboard/admin/layout'
-import { Route as DashboardPatientLayoutRouteImport } from './pages/dashboard/patient/layout'
-import { Route as DashboardProLayoutRouteImport } from './pages/dashboard/pro/layout'
+import { Route as homePageRouteImport } from './pages/(home)/page'
+import { Route as protectedDashboardPageRouteImport } from './pages/(protected)/dashboard/page'
+import { Route as protectedDashboardAdminLayoutRouteImport } from './pages/(protected)/dashboard/admin/layout'
+import { Route as protectedDashboardPatientLayoutRouteImport } from './pages/(protected)/dashboard/patient/layout'
+import { Route as protectedDashboardProLayoutRouteImport } from './pages/(protected)/dashboard/pro/layout'
 import { Route as AuthSigninPageRouteImport } from './pages/auth/signin/page'
 import { Route as AuthSignupPageRouteImport } from './pages/auth/signup/page'
-import { Route as DashboardAdminPageRouteImport } from './pages/dashboard/admin/page'
-import { Route as DashboardPatientPageRouteImport } from './pages/dashboard/patient/page'
-import { Route as DashboardProPageRouteImport } from './pages/dashboard/pro/page'
+import { Route as protectedDashboardAdminPageRouteImport } from './pages/(protected)/dashboard/admin/page'
+import { Route as protectedDashboardPatientPageRouteImport } from './pages/(protected)/dashboard/patient/page'
+import { Route as protectedDashboardProPageRouteImport } from './pages/(protected)/dashboard/pro/page'
 
-const HomeLayoutRoute = HomeLayoutRouteImport.update({
-  id: '/_home',
+const homeLayoutRoute = homeLayoutRouteImport.update({
+  id: '/(home)',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const protectedLayoutRoute = protectedLayoutRouteImport.update({
+  id: '/(protected)',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthLayoutRoute = AuthLayoutRouteImport.update({
@@ -32,36 +36,34 @@ const AuthLayoutRoute = AuthLayoutRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DashboardLayoutRoute = DashboardLayoutRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HomePageRoute = HomePageRouteImport.update({
+const homePageRoute = homePageRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => HomeLayoutRoute,
+  getParentRoute: () => homeLayoutRoute,
 } as any)
-const DashboardPageRoute = DashboardPageRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => DashboardLayoutRoute,
+const protectedDashboardPageRoute = protectedDashboardPageRouteImport.update({
+  id: '/dashboard/',
+  path: '/dashboard/',
+  getParentRoute: () => protectedLayoutRoute,
 } as any)
-const DashboardAdminLayoutRoute = DashboardAdminLayoutRouteImport.update({
-  id: '/admin',
-  path: '/admin',
-  getParentRoute: () => DashboardLayoutRoute,
-} as any)
-const DashboardPatientLayoutRoute = DashboardPatientLayoutRouteImport.update({
-  id: '/patient',
-  path: '/patient',
-  getParentRoute: () => DashboardLayoutRoute,
-} as any)
-const DashboardProLayoutRoute = DashboardProLayoutRouteImport.update({
-  id: '/pro',
-  path: '/pro',
-  getParentRoute: () => DashboardLayoutRoute,
-} as any)
+const protectedDashboardAdminLayoutRoute =
+  protectedDashboardAdminLayoutRouteImport.update({
+    id: '/dashboard/admin',
+    path: '/dashboard/admin',
+    getParentRoute: () => protectedLayoutRoute,
+  } as any)
+const protectedDashboardPatientLayoutRoute =
+  protectedDashboardPatientLayoutRouteImport.update({
+    id: '/dashboard/patient',
+    path: '/dashboard/patient',
+    getParentRoute: () => protectedLayoutRoute,
+  } as any)
+const protectedDashboardProLayoutRoute =
+  protectedDashboardProLayoutRouteImport.update({
+    id: '/dashboard/pro',
+    path: '/dashboard/pro',
+    getParentRoute: () => protectedLayoutRoute,
+  } as any)
 const AuthSigninPageRoute = AuthSigninPageRouteImport.update({
   id: '/signin/',
   path: '/signin/',
@@ -72,68 +74,69 @@ const AuthSignupPageRoute = AuthSignupPageRouteImport.update({
   path: '/signup/',
   getParentRoute: () => AuthLayoutRoute,
 } as any)
-const DashboardAdminPageRoute = DashboardAdminPageRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => DashboardAdminLayoutRoute,
-} as any)
-const DashboardPatientPageRoute = DashboardPatientPageRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => DashboardPatientLayoutRoute,
-} as any)
-const DashboardProPageRoute = DashboardProPageRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => DashboardProLayoutRoute,
-} as any)
+const protectedDashboardAdminPageRoute =
+  protectedDashboardAdminPageRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => protectedDashboardAdminLayoutRoute,
+  } as any)
+const protectedDashboardPatientPageRoute =
+  protectedDashboardPatientPageRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => protectedDashboardPatientLayoutRoute,
+  } as any)
+const protectedDashboardProPageRoute =
+  protectedDashboardProPageRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => protectedDashboardProLayoutRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof HomePageRoute
+  '/': typeof homePageRoute
   '/auth': typeof AuthLayoutRouteWithChildren
-  '/dashboard': typeof DashboardLayoutRouteWithChildren
-  '/dashboard/admin': typeof DashboardAdminLayoutRouteWithChildren
-  '/dashboard/patient': typeof DashboardPatientLayoutRouteWithChildren
-  '/dashboard/pro': typeof DashboardProLayoutRouteWithChildren
-  '/dashboard/': typeof DashboardPageRoute
+  '/dashboard/admin': typeof protectedDashboardAdminLayoutRouteWithChildren
+  '/dashboard/patient': typeof protectedDashboardPatientLayoutRouteWithChildren
+  '/dashboard/pro': typeof protectedDashboardProLayoutRouteWithChildren
+  '/dashboard/': typeof protectedDashboardPageRoute
   '/auth/signin/': typeof AuthSigninPageRoute
   '/auth/signup/': typeof AuthSignupPageRoute
-  '/dashboard/admin/': typeof DashboardAdminPageRoute
-  '/dashboard/patient/': typeof DashboardPatientPageRoute
-  '/dashboard/pro/': typeof DashboardProPageRoute
+  '/dashboard/admin/': typeof protectedDashboardAdminPageRoute
+  '/dashboard/patient/': typeof protectedDashboardPatientPageRoute
+  '/dashboard/pro/': typeof protectedDashboardProPageRoute
 }
 export interface FileRoutesByTo {
+  '/': typeof homePageRoute
   '/auth': typeof AuthLayoutRouteWithChildren
-  '/': typeof HomePageRoute
-  '/dashboard': typeof DashboardPageRoute
+  '/dashboard': typeof protectedDashboardPageRoute
   '/auth/signin': typeof AuthSigninPageRoute
   '/auth/signup': typeof AuthSignupPageRoute
-  '/dashboard/admin': typeof DashboardAdminPageRoute
-  '/dashboard/patient': typeof DashboardPatientPageRoute
-  '/dashboard/pro': typeof DashboardProPageRoute
+  '/dashboard/admin': typeof protectedDashboardAdminPageRoute
+  '/dashboard/patient': typeof protectedDashboardPatientPageRoute
+  '/dashboard/pro': typeof protectedDashboardProPageRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/_home': typeof HomeLayoutRouteWithChildren
+  '/(home)': typeof homeLayoutRouteWithChildren
+  '/(protected)': typeof protectedLayoutRouteWithChildren
   '/auth': typeof AuthLayoutRouteWithChildren
-  '/dashboard': typeof DashboardLayoutRouteWithChildren
-  '/dashboard/admin': typeof DashboardAdminLayoutRouteWithChildren
-  '/dashboard/patient': typeof DashboardPatientLayoutRouteWithChildren
-  '/dashboard/pro': typeof DashboardProLayoutRouteWithChildren
-  '/_home/': typeof HomePageRoute
-  '/dashboard/': typeof DashboardPageRoute
+  '/(home)/': typeof homePageRoute
+  '/(protected)/dashboard/admin': typeof protectedDashboardAdminLayoutRouteWithChildren
+  '/(protected)/dashboard/patient': typeof protectedDashboardPatientLayoutRouteWithChildren
+  '/(protected)/dashboard/pro': typeof protectedDashboardProLayoutRouteWithChildren
+  '/(protected)/dashboard/': typeof protectedDashboardPageRoute
   '/auth/signin/': typeof AuthSigninPageRoute
   '/auth/signup/': typeof AuthSignupPageRoute
-  '/dashboard/admin/': typeof DashboardAdminPageRoute
-  '/dashboard/patient/': typeof DashboardPatientPageRoute
-  '/dashboard/pro/': typeof DashboardProPageRoute
+  '/(protected)/dashboard/admin/': typeof protectedDashboardAdminPageRoute
+  '/(protected)/dashboard/patient/': typeof protectedDashboardPatientPageRoute
+  '/(protected)/dashboard/pro/': typeof protectedDashboardProPageRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/auth'
-    | '/dashboard'
     | '/dashboard/admin'
     | '/dashboard/patient'
     | '/dashboard/pro'
@@ -145,8 +148,8 @@ export interface FileRouteTypes {
     | '/dashboard/pro/'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/auth'
     | '/'
+    | '/auth'
     | '/dashboard'
     | '/auth/signin'
     | '/auth/signup'
@@ -155,34 +158,41 @@ export interface FileRouteTypes {
     | '/dashboard/pro'
   id:
     | '__root__'
-    | '/_home'
+    | '/(home)'
+    | '/(protected)'
     | '/auth'
-    | '/dashboard'
-    | '/dashboard/admin'
-    | '/dashboard/patient'
-    | '/dashboard/pro'
-    | '/_home/'
-    | '/dashboard/'
+    | '/(home)/'
+    | '/(protected)/dashboard/admin'
+    | '/(protected)/dashboard/patient'
+    | '/(protected)/dashboard/pro'
+    | '/(protected)/dashboard/'
     | '/auth/signin/'
     | '/auth/signup/'
-    | '/dashboard/admin/'
-    | '/dashboard/patient/'
-    | '/dashboard/pro/'
+    | '/(protected)/dashboard/admin/'
+    | '/(protected)/dashboard/patient/'
+    | '/(protected)/dashboard/pro/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  HomeLayoutRoute: typeof HomeLayoutRouteWithChildren
+  homeLayoutRoute: typeof homeLayoutRouteWithChildren
+  protectedLayoutRoute: typeof protectedLayoutRouteWithChildren
   AuthLayoutRoute: typeof AuthLayoutRouteWithChildren
-  DashboardLayoutRoute: typeof DashboardLayoutRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/_home': {
-      id: '/_home'
+    '/(home)': {
+      id: '/(home)'
       path: ''
       fullPath: '/'
-      preLoaderRoute: typeof HomeLayoutRouteImport
+      preLoaderRoute: typeof homeLayoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(protected)': {
+      id: '/(protected)'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof protectedLayoutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -192,47 +202,40 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthLayoutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/dashboard': {
-      id: '/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof DashboardLayoutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_home/': {
-      id: '/_home/'
+    '/(home)/': {
+      id: '/(home)/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof HomePageRouteImport
-      parentRoute: typeof HomeLayoutRoute
+      preLoaderRoute: typeof homePageRouteImport
+      parentRoute: typeof homeLayoutRoute
     }
-    '/dashboard/': {
-      id: '/dashboard/'
-      path: '/'
+    '/(protected)/dashboard/': {
+      id: '/(protected)/dashboard/'
+      path: '/dashboard'
       fullPath: '/dashboard/'
-      preLoaderRoute: typeof DashboardPageRouteImport
-      parentRoute: typeof DashboardLayoutRoute
+      preLoaderRoute: typeof protectedDashboardPageRouteImport
+      parentRoute: typeof protectedLayoutRoute
     }
-    '/dashboard/admin': {
-      id: '/dashboard/admin'
-      path: '/admin'
+    '/(protected)/dashboard/admin': {
+      id: '/(protected)/dashboard/admin'
+      path: '/dashboard/admin'
       fullPath: '/dashboard/admin'
-      preLoaderRoute: typeof DashboardAdminLayoutRouteImport
-      parentRoute: typeof DashboardLayoutRoute
+      preLoaderRoute: typeof protectedDashboardAdminLayoutRouteImport
+      parentRoute: typeof protectedLayoutRoute
     }
-    '/dashboard/patient': {
-      id: '/dashboard/patient'
-      path: '/patient'
+    '/(protected)/dashboard/patient': {
+      id: '/(protected)/dashboard/patient'
+      path: '/dashboard/patient'
       fullPath: '/dashboard/patient'
-      preLoaderRoute: typeof DashboardPatientLayoutRouteImport
-      parentRoute: typeof DashboardLayoutRoute
+      preLoaderRoute: typeof protectedDashboardPatientLayoutRouteImport
+      parentRoute: typeof protectedLayoutRoute
     }
-    '/dashboard/pro': {
-      id: '/dashboard/pro'
-      path: '/pro'
+    '/(protected)/dashboard/pro': {
+      id: '/(protected)/dashboard/pro'
+      path: '/dashboard/pro'
       fullPath: '/dashboard/pro'
-      preLoaderRoute: typeof DashboardProLayoutRouteImport
-      parentRoute: typeof DashboardLayoutRoute
+      preLoaderRoute: typeof protectedDashboardProLayoutRouteImport
+      parentRoute: typeof protectedLayoutRoute
     }
     '/auth/signin/': {
       id: '/auth/signin/'
@@ -248,40 +251,103 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthSignupPageRouteImport
       parentRoute: typeof AuthLayoutRoute
     }
-    '/dashboard/admin/': {
-      id: '/dashboard/admin/'
+    '/(protected)/dashboard/admin/': {
+      id: '/(protected)/dashboard/admin/'
       path: '/'
       fullPath: '/dashboard/admin/'
-      preLoaderRoute: typeof DashboardAdminPageRouteImport
-      parentRoute: typeof DashboardAdminLayoutRoute
+      preLoaderRoute: typeof protectedDashboardAdminPageRouteImport
+      parentRoute: typeof protectedDashboardAdminLayoutRoute
     }
-    '/dashboard/patient/': {
-      id: '/dashboard/patient/'
+    '/(protected)/dashboard/patient/': {
+      id: '/(protected)/dashboard/patient/'
       path: '/'
       fullPath: '/dashboard/patient/'
-      preLoaderRoute: typeof DashboardPatientPageRouteImport
-      parentRoute: typeof DashboardPatientLayoutRoute
+      preLoaderRoute: typeof protectedDashboardPatientPageRouteImport
+      parentRoute: typeof protectedDashboardPatientLayoutRoute
     }
-    '/dashboard/pro/': {
-      id: '/dashboard/pro/'
+    '/(protected)/dashboard/pro/': {
+      id: '/(protected)/dashboard/pro/'
       path: '/'
       fullPath: '/dashboard/pro/'
-      preLoaderRoute: typeof DashboardProPageRouteImport
-      parentRoute: typeof DashboardProLayoutRoute
+      preLoaderRoute: typeof protectedDashboardProPageRouteImport
+      parentRoute: typeof protectedDashboardProLayoutRoute
     }
   }
 }
 
-interface HomeLayoutRouteChildren {
-  HomePageRoute: typeof HomePageRoute
+interface homeLayoutRouteChildren {
+  homePageRoute: typeof homePageRoute
 }
 
-const HomeLayoutRouteChildren: HomeLayoutRouteChildren = {
-  HomePageRoute: HomePageRoute,
+const homeLayoutRouteChildren: homeLayoutRouteChildren = {
+  homePageRoute: homePageRoute,
 }
 
-const HomeLayoutRouteWithChildren = HomeLayoutRoute._addFileChildren(
-  HomeLayoutRouteChildren,
+const homeLayoutRouteWithChildren = homeLayoutRoute._addFileChildren(
+  homeLayoutRouteChildren,
+)
+
+interface protectedDashboardAdminLayoutRouteChildren {
+  protectedDashboardAdminPageRoute: typeof protectedDashboardAdminPageRoute
+}
+
+const protectedDashboardAdminLayoutRouteChildren: protectedDashboardAdminLayoutRouteChildren =
+  {
+    protectedDashboardAdminPageRoute: protectedDashboardAdminPageRoute,
+  }
+
+const protectedDashboardAdminLayoutRouteWithChildren =
+  protectedDashboardAdminLayoutRoute._addFileChildren(
+    protectedDashboardAdminLayoutRouteChildren,
+  )
+
+interface protectedDashboardPatientLayoutRouteChildren {
+  protectedDashboardPatientPageRoute: typeof protectedDashboardPatientPageRoute
+}
+
+const protectedDashboardPatientLayoutRouteChildren: protectedDashboardPatientLayoutRouteChildren =
+  {
+    protectedDashboardPatientPageRoute: protectedDashboardPatientPageRoute,
+  }
+
+const protectedDashboardPatientLayoutRouteWithChildren =
+  protectedDashboardPatientLayoutRoute._addFileChildren(
+    protectedDashboardPatientLayoutRouteChildren,
+  )
+
+interface protectedDashboardProLayoutRouteChildren {
+  protectedDashboardProPageRoute: typeof protectedDashboardProPageRoute
+}
+
+const protectedDashboardProLayoutRouteChildren: protectedDashboardProLayoutRouteChildren =
+  {
+    protectedDashboardProPageRoute: protectedDashboardProPageRoute,
+  }
+
+const protectedDashboardProLayoutRouteWithChildren =
+  protectedDashboardProLayoutRoute._addFileChildren(
+    protectedDashboardProLayoutRouteChildren,
+  )
+
+interface protectedLayoutRouteChildren {
+  protectedDashboardAdminLayoutRoute: typeof protectedDashboardAdminLayoutRouteWithChildren
+  protectedDashboardPatientLayoutRoute: typeof protectedDashboardPatientLayoutRouteWithChildren
+  protectedDashboardProLayoutRoute: typeof protectedDashboardProLayoutRouteWithChildren
+  protectedDashboardPageRoute: typeof protectedDashboardPageRoute
+}
+
+const protectedLayoutRouteChildren: protectedLayoutRouteChildren = {
+  protectedDashboardAdminLayoutRoute:
+    protectedDashboardAdminLayoutRouteWithChildren,
+  protectedDashboardPatientLayoutRoute:
+    protectedDashboardPatientLayoutRouteWithChildren,
+  protectedDashboardProLayoutRoute:
+    protectedDashboardProLayoutRouteWithChildren,
+  protectedDashboardPageRoute: protectedDashboardPageRoute,
+}
+
+const protectedLayoutRouteWithChildren = protectedLayoutRoute._addFileChildren(
+  protectedLayoutRouteChildren,
 )
 
 interface AuthLayoutRouteChildren {
@@ -298,64 +364,10 @@ const AuthLayoutRouteWithChildren = AuthLayoutRoute._addFileChildren(
   AuthLayoutRouteChildren,
 )
 
-interface DashboardAdminLayoutRouteChildren {
-  DashboardAdminPageRoute: typeof DashboardAdminPageRoute
-}
-
-const DashboardAdminLayoutRouteChildren: DashboardAdminLayoutRouteChildren = {
-  DashboardAdminPageRoute: DashboardAdminPageRoute,
-}
-
-const DashboardAdminLayoutRouteWithChildren =
-  DashboardAdminLayoutRoute._addFileChildren(DashboardAdminLayoutRouteChildren)
-
-interface DashboardPatientLayoutRouteChildren {
-  DashboardPatientPageRoute: typeof DashboardPatientPageRoute
-}
-
-const DashboardPatientLayoutRouteChildren: DashboardPatientLayoutRouteChildren =
-  {
-    DashboardPatientPageRoute: DashboardPatientPageRoute,
-  }
-
-const DashboardPatientLayoutRouteWithChildren =
-  DashboardPatientLayoutRoute._addFileChildren(
-    DashboardPatientLayoutRouteChildren,
-  )
-
-interface DashboardProLayoutRouteChildren {
-  DashboardProPageRoute: typeof DashboardProPageRoute
-}
-
-const DashboardProLayoutRouteChildren: DashboardProLayoutRouteChildren = {
-  DashboardProPageRoute: DashboardProPageRoute,
-}
-
-const DashboardProLayoutRouteWithChildren =
-  DashboardProLayoutRoute._addFileChildren(DashboardProLayoutRouteChildren)
-
-interface DashboardLayoutRouteChildren {
-  DashboardAdminLayoutRoute: typeof DashboardAdminLayoutRouteWithChildren
-  DashboardPatientLayoutRoute: typeof DashboardPatientLayoutRouteWithChildren
-  DashboardProLayoutRoute: typeof DashboardProLayoutRouteWithChildren
-  DashboardPageRoute: typeof DashboardPageRoute
-}
-
-const DashboardLayoutRouteChildren: DashboardLayoutRouteChildren = {
-  DashboardAdminLayoutRoute: DashboardAdminLayoutRouteWithChildren,
-  DashboardPatientLayoutRoute: DashboardPatientLayoutRouteWithChildren,
-  DashboardProLayoutRoute: DashboardProLayoutRouteWithChildren,
-  DashboardPageRoute: DashboardPageRoute,
-}
-
-const DashboardLayoutRouteWithChildren = DashboardLayoutRoute._addFileChildren(
-  DashboardLayoutRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
-  HomeLayoutRoute: HomeLayoutRouteWithChildren,
+  homeLayoutRoute: homeLayoutRouteWithChildren,
+  protectedLayoutRoute: protectedLayoutRouteWithChildren,
   AuthLayoutRoute: AuthLayoutRouteWithChildren,
-  DashboardLayoutRoute: DashboardLayoutRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
