@@ -20,6 +20,8 @@ export default zayne({
 			"@zayne-labs/callapi-plugins",
 			"zod",
 			"@hookform/resolvers",
+			// == @responsive-image/react uses @responsive-image/core internally for local images
+			"@responsive-image/core",
 		],
 
 		ignoreExportsUsedInFile: true,

@@ -108,9 +108,9 @@ const buttonVariants = tv({
 		},
 
 		size: {
-			"full-width": "h-11 w-full px-6",
+			"full-width": "h-[56px] w-full px-6",
 
-			medium: "h-11 shrink-0 px-6",
+			medium: "h-12 shrink-0 px-6",
 
 			none: "",
 

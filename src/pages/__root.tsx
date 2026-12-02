@@ -45,6 +45,7 @@ function RootShellPage(props: { children: React.ReactNode }) {
 		<html lang="en">
 			<head>
 				<HeadContent />
+				<Scripts />
 			</head>
 
 			<body className="isolate flex min-h-svh flex-col">
@@ -59,7 +60,6 @@ function RootShellPage(props: { children: React.ReactNode }) {
 						ReactQueryDevtoolsPlugin,
 					]}
 				/>
-				<Scripts />
 			</body>
 		</html>
 	);
