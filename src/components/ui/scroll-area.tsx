@@ -1,6 +1,6 @@
 "use client";
 
-import { ScrollArea as ScrollAreaPrimitive } from "radix-ui";
+import { ScrollArea as ScrollAreaPrimitive } from "@base-ui/react";
 import { cnMerge } from "@/lib/utils/cn";
 
 function ScrollAreaRoot(
@@ -23,7 +23,7 @@ function ScrollAreaRoot(
 	return (
 		<ScrollAreaPrimitive.Root
 			data-slot="scroll-area-root"
-			className={cnMerge("relative", className, classNames?.base)}
+			className={cnMerge("relative", className as string, classNames?.base)}
 			{...restProps}
 		>
 			<ScrollAreaPrimitive.Viewport
@@ -56,7 +56,7 @@ function ScrollAreaRoot(
 }
 
 function ScrollAreaScrollBar(
-	props: React.ComponentProps<typeof ScrollAreaPrimitive.ScrollAreaScrollbar> & {
+	props: React.ComponentProps<typeof ScrollAreaPrimitive.Scrollbar> & {
 		classNames?: {
 			base?: string;
 			thumb?: string;
@@ -66,28 +66,28 @@ function ScrollAreaScrollBar(
 	const { className, classNames, orientation = "vertical", ...restProps } = props;
 
 	return (
-		<ScrollAreaPrimitive.ScrollAreaScrollbar
+		<ScrollAreaPrimitive.Scrollbar
 			data-slot="scroll-area-scrollbar"
 			data-orientation={orientation}
 			orientation={orientation}
 			className={cnMerge(
-				`flex touch-none p-px transition-colors select-none data-[state=hidden]:animate-fade-out
-				data-horizontal:h-2.5 data-horizontal:flex-col data-horizontal:border-t
-				data-horizontal:border-t-transparent data-vertical:h-full data-vertical:w-2.5
-				data-vertical:border-l data-vertical:border-l-transparent`,
-				className,
+				`flex touch-none p-px transition-colors select-none data-horizontal:h-2.5
+				data-horizontal:flex-col data-horizontal:border-t data-horizontal:border-t-transparent
+				data-vertical:h-full data-vertical:w-2.5 data-vertical:border-l
+				data-vertical:border-l-transparent`,
+				className as string,
 				classNames?.base
 			)}
 			{...restProps}
 		>
-			<ScrollAreaPrimitive.ScrollAreaThumb
+			<ScrollAreaPrimitive.Thumb
 				data-slot="scroll-area-thumb"
 				className={cnMerge(
 					"relative grow rounded-full bg-crediblis-teal-normal/35 hover:bg-crediblis-teal-normal/55",
 					classNames?.thumb
 				)}
 			/>
-		</ScrollAreaPrimitive.ScrollAreaScrollbar>
+		</ScrollAreaPrimitive.Scrollbar>
 	);
 }
 

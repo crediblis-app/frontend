@@ -1,20 +1,18 @@
 {
-   "$schema": "https://cdn.149159.xyz/schema/v12/terminal-keeper.json",
-   "theme": "dice",
-   "active": "default",
-   "activateOnStartup": false,
-   "keepExistingTerminals": false,
-   "noClear": true,
-   "sessions": {
-      "default": [
-         {
-            "autoExecuteCommands": true,
-            "icon": "browser",
-            "name": "dev:frontend",
-            "commands": [
-               "pnpm dev"
-            ]
-         }
-      ]
-   }
+	"$schema": "https://cdn.149159.xyz/schema/v12/terminal-keeper.json",
+	"theme": "dice",
+	"active": "default",
+	"activateOnStartup": false,
+	"keepExistingTerminals": false,
+	"noClear": true,
+	"sessions": {
+		"default": [
+			{
+				"autoExecuteCommands": true,
+				"icon": "browser",
+				"name": "dev:frontend",
+				"commands": ["pnpm dev"]
+			}
+		]
+	}
 }

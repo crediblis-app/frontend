@@ -187,13 +187,13 @@
 			height: 0;
 		}
 		to {
-			height: var(--radix-accordion-content-height);
+			height: var(--accordion-panel-height, auto);
 		}
 	}
 
 	@keyframes accordion-up {
 		from {
-			height: var(--radix-accordion-content-height);
+			height: var(--accordion-panel-height, auto);
 		}
 		to {
 			height: 0;
@@ -205,13 +205,13 @@
 			height: 0;
 		}
 		to {
-			height: var(--radix-collapsible-content-height);
+			height: var(--collapsible-panel-height, auto);
 		}
 	}
 
 	@keyframes collapsible-up {
 		from {
-			height: var(--radix-collapsible-content-height);
+			height: var(--collapsible-panel-height, auto);
 		}
 		to {
 			height: 0;

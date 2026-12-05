@@ -1,7 +1,7 @@
 import { createFileRoute, linkOptions } from "@tanstack/react-router";
 import { ForWithWrapper } from "@/components/common/for";
 import { NavLinkEphemeral } from "@/components/common/NavLink";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui";
 import { Main } from "@/pages/-components/Main";
 
 export const Route = createFileRoute("/(home)/")({

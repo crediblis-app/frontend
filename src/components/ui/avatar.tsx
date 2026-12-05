@@ -1,4 +1,4 @@
-import { Avatar as AvatarPrimitive } from "radix-ui";
+import { Avatar as AvatarPrimitive } from "@base-ui/react";
 import { cnMerge } from "@/lib/utils/cn";
 
 function AvatarRoot(props: React.ComponentProps<typeof AvatarPrimitive.Root>) {
@@ -6,7 +6,10 @@ function AvatarRoot(props: React.ComponentProps<typeof AvatarPrimitive.Root>) {
 	return (
 		<AvatarPrimitive.Root
 			data-slot="avatar-root"
-			className={cnMerge("relative flex size-8 shrink-0 overflow-hidden rounded-full", className)}
+			className={cnMerge(
+				"relative flex size-8 shrink-0 overflow-hidden rounded-full",
+				className as string
+			)}
 			{...restOfProps}
 		/>
 	);
@@ -18,7 +21,7 @@ function AvatarImage(props: React.ComponentProps<typeof AvatarPrimitive.Image>) 
 	return (
 		<AvatarPrimitive.Image
 			data-slot="avatar-image"
-			className={cnMerge("aspect-square size-full", className)}
+			className={cnMerge("aspect-square size-full", className as string)}
 			{...restOfProps}
 		/>
 	);
@@ -32,7 +35,7 @@ function AvatarFallback(props: React.ComponentProps<typeof AvatarPrimitive.Fallb
 			data-slot="avatar-fallback"
 			className={cnMerge(
 				"inline-flex size-full items-center justify-center rounded-full bg-shadcn-muted",
-				className
+				className as string
 			)}
 			{...restOfProps}
 		/>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Switch as SwitchPrimitive } from "radix-ui";
+import { Switch as SwitchPrimitive } from "@base-ui/react";
 import { cnMerge } from "@/lib/utils/cn";
 
 function Switch(
@@ -23,7 +23,7 @@ function Switch(
 				aria-invalid:ring-shadcn-destructive/20 data-[size=default]:h-[18.4px] data-[size=default]:w-8
 				data-[size=sm]:h-3.5 data-[size=sm]:w-6 data-checked:bg-shadcn-primary
 				data-unchecked:bg-shadcn-input data-disabled:cursor-not-allowed data-disabled:opacity-50`,
-				className,
+				className as string,
 				classNames?.base
 			)}
 			{...restOfProps}

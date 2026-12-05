@@ -22,6 +22,8 @@ import { Route as AuthSignupPageRouteImport } from './pages/auth/signup/page'
 import { Route as protectedDashboardAdminPageRouteImport } from './pages/(protected)/dashboard/admin/page'
 import { Route as protectedDashboardPatientPageRouteImport } from './pages/(protected)/dashboard/patient/page'
 import { Route as protectedDashboardProPageRouteImport } from './pages/(protected)/dashboard/pro/page'
+import { Route as protectedDashboardPatientHistoryPageRouteImport } from './pages/(protected)/dashboard/patient/history/page'
+import { Route as protectedDashboardPatientNotificationsPageRouteImport } from './pages/(protected)/dashboard/patient/notifications/page'
 
 const homeLayoutRoute = homeLayoutRouteImport.update({
   id: '/(home)',
@@ -92,6 +94,18 @@ const protectedDashboardProPageRoute =
     path: '/',
     getParentRoute: () => protectedDashboardProLayoutRoute,
   } as any)
+const protectedDashboardPatientHistoryPageRoute =
+  protectedDashboardPatientHistoryPageRouteImport.update({
+    id: '/history/',
+    path: '/history/',
+    getParentRoute: () => protectedDashboardPatientLayoutRoute,
+  } as any)
+const protectedDashboardPatientNotificationsPageRoute =
+  protectedDashboardPatientNotificationsPageRouteImport.update({
+    id: '/notifications/',
+    path: '/notifications/',
+    getParentRoute: () => protectedDashboardPatientLayoutRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof homePageRoute
@@ -105,6 +119,8 @@ export interface FileRoutesByFullPath {
   '/dashboard/admin/': typeof protectedDashboardAdminPageRoute
   '/dashboard/patient/': typeof protectedDashboardPatientPageRoute
   '/dashboard/pro/': typeof protectedDashboardProPageRoute
+  '/dashboard/patient/history/': typeof protectedDashboardPatientHistoryPageRoute
+  '/dashboard/patient/notifications/': typeof protectedDashboardPatientNotificationsPageRoute
 }
 export interface FileRoutesByTo {
   '/': typeof homePageRoute
@@ -115,6 +131,8 @@ export interface FileRoutesByTo {
   '/dashboard/admin': typeof protectedDashboardAdminPageRoute
   '/dashboard/patient': typeof protectedDashboardPatientPageRoute
   '/dashboard/pro': typeof protectedDashboardProPageRoute
+  '/dashboard/patient/history': typeof protectedDashboardPatientHistoryPageRoute
+  '/dashboard/patient/notifications': typeof protectedDashboardPatientNotificationsPageRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -131,6 +149,8 @@ export interface FileRoutesById {
   '/(protected)/dashboard/admin/': typeof protectedDashboardAdminPageRoute
   '/(protected)/dashboard/patient/': typeof protectedDashboardPatientPageRoute
   '/(protected)/dashboard/pro/': typeof protectedDashboardProPageRoute
+  '/(protected)/dashboard/patient/history/': typeof protectedDashboardPatientHistoryPageRoute
+  '/(protected)/dashboard/patient/notifications/': typeof protectedDashboardPatientNotificationsPageRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -146,6 +166,8 @@ export interface FileRouteTypes {
     | '/dashboard/admin/'
     | '/dashboard/patient/'
     | '/dashboard/pro/'
+    | '/dashboard/patient/history/'
+    | '/dashboard/patient/notifications/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -156,6 +178,8 @@ export interface FileRouteTypes {
     | '/dashboard/admin'
     | '/dashboard/patient'
     | '/dashboard/pro'
+    | '/dashboard/patient/history'
+    | '/dashboard/patient/notifications'
   id:
     | '__root__'
     | '/(home)'
@@ -171,6 +195,8 @@ export interface FileRouteTypes {
     | '/(protected)/dashboard/admin/'
     | '/(protected)/dashboard/patient/'
     | '/(protected)/dashboard/pro/'
+    | '/(protected)/dashboard/patient/history/'
+    | '/(protected)/dashboard/patient/notifications/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -272,6 +298,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof protectedDashboardProPageRouteImport
       parentRoute: typeof protectedDashboardProLayoutRoute
     }
+    '/(protected)/dashboard/patient/history/': {
+      id: '/(protected)/dashboard/patient/history/'
+      path: '/history'
+      fullPath: '/dashboard/patient/history/'
+      preLoaderRoute: typeof protectedDashboardPatientHistoryPageRouteImport
+      parentRoute: typeof protectedDashboardPatientLayoutRoute
+    }
+    '/(protected)/dashboard/patient/notifications/': {
+      id: '/(protected)/dashboard/patient/notifications/'
+      path: '/notifications'
+      fullPath: '/dashboard/patient/notifications/'
+      preLoaderRoute: typeof protectedDashboardPatientNotificationsPageRouteImport
+      parentRoute: typeof protectedDashboardPatientLayoutRoute
+    }
   }
 }
 
@@ -303,11 +343,17 @@ const protectedDashboardAdminLayoutRouteWithChildren =
 
 interface protectedDashboardPatientLayoutRouteChildren {
   protectedDashboardPatientPageRoute: typeof protectedDashboardPatientPageRoute
+  protectedDashboardPatientHistoryPageRoute: typeof protectedDashboardPatientHistoryPageRoute
+  protectedDashboardPatientNotificationsPageRoute: typeof protectedDashboardPatientNotificationsPageRoute
 }
 
 const protectedDashboardPatientLayoutRouteChildren: protectedDashboardPatientLayoutRouteChildren =
   {
     protectedDashboardPatientPageRoute: protectedDashboardPatientPageRoute,
+    protectedDashboardPatientHistoryPageRoute:
+      protectedDashboardPatientHistoryPageRoute,
+    protectedDashboardPatientNotificationsPageRoute:
+      protectedDashboardPatientNotificationsPageRoute,
   }
 
 const protectedDashboardPatientLayoutRouteWithChildren =

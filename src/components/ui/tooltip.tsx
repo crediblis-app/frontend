@@ -1,20 +1,14 @@
 "use client";
 
-import { Tooltip as TooltipPrimitive } from "radix-ui";
+import { Tooltip as TooltipPrimitive } from "@base-ui/react";
 import { cnMerge } from "@/lib/utils/cn";
 
 export function TooltipContextProvider(props: React.ComponentProps<typeof TooltipPrimitive.Provider>) {
-	const { delayDuration = 0, ...restOfProps } = props;
+	const { delay = 0, ...restOfProps } = props;
 
 	const TooltipPrimitiveContextProvider = TooltipPrimitive.Provider;
 
-	return (
-		<TooltipPrimitiveContextProvider
-			data-slot="tooltip-provider"
-			delayDuration={delayDuration}
-			{...restOfProps}
-		/>
-	);
+	return <TooltipPrimitiveContextProvider data-slot="tooltip-provider" delay={delay} {...restOfProps} />;
 }
 
 function TooltipRoot(props: React.ComponentProps<typeof TooltipPrimitive.Root>) {
@@ -30,38 +24,61 @@ function TooltipTrigger(props: React.ComponentProps<typeof TooltipPrimitive.Trig
 }
 
 function TooltipContent(
-	props: React.ComponentProps<typeof TooltipPrimitive.Content> & {
-		classNames?: { arrow?: string; base?: string };
-	}
+	props: Pick<
+		React.ComponentProps<typeof TooltipPrimitive.Positioner>,
+		"align" | "alignOffset" | "side" | "sideOffset"
+	>
+		& React.ComponentProps<typeof TooltipPrimitive.Popup> & {
+			classNames?: { arrow?: string; base?: string };
+		}
 ) {
-	const { children, className, classNames, sideOffset = 0, ...restOfProps } = props;
+	const {
+		align = "center",
+		alignOffset = 0,
+		children,
+		className,
+		classNames,
+		side = "top",
+		sideOffset = 4,
+		...restOfProps
+	} = props;
 
 	return (
 		<TooltipPrimitive.Portal>
-			<TooltipPrimitive.Content
-				data-slot="tooltip-content"
+			<TooltipPrimitive.Positioner
+				align={align}
+				alignOffset={alignOffset}
+				side={side}
 				sideOffset={sideOffset}
-				className={cnMerge(
-					`z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md
-					bg-shadcn-primary px-3 py-1.5 text-xs text-balance text-shadcn-primary-foreground fade-in-0
-					zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2
-					data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2
-					data-[state=closed]:animate-out data-[state=closed]:fade-out-0
-					data-[state=closed]:zoom-out-95`,
-					className,
-					classNames?.base
-				)}
-				{...restOfProps}
+				className="isolate z-50"
 			>
-				{children}
-				<TooltipPrimitive.Arrow
+				<TooltipPrimitive.Popup
+					data-slot="tooltip-content"
 					className={cnMerge(
-						`z-50 size-2.5 translate-y-[calc(-50%-2px)] rotate-45 rounded-[2px] bg-shadcn-primary
-						fill-shadcn-primary`,
-						classNames?.arrow
+						`z-50 w-fit origin-(--transform-origin) rounded-md bg-shadcn-primary px-3 py-1.5 text-xs
+						text-balance text-shadcn-primary-foreground data-[side=bottom]:slide-in-from-top-2
+						data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2
+						data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0
+						data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0
+						data-closed:zoom-out-95`,
+						className as string,
+						classNames?.base
 					)}
-				/>
-			</TooltipPrimitive.Content>
+					{...restOfProps}
+				>
+					{children}
+					<TooltipPrimitive.Arrow
+						className={cnMerge(
+							`z-50 size-2.5 translate-y-[calc(-50%-2px)] rotate-45 rounded-[2px] bg-shadcn-primary
+							fill-shadcn-primary data-[side=bottom]:top-1 data-[side=left]:top-1/2!
+							data-[side=left]:-right-1 data-[side=left]:-translate-y-1/2 data-[side=right]:top-1/2!
+							data-[side=right]:-left-1 data-[side=right]:-translate-y-1/2
+							data-[side=top]:-bottom-2.5`,
+							classNames?.arrow
+						)}
+					/>
+				</TooltipPrimitive.Popup>
+			</TooltipPrimitive.Positioner>
 		</TooltipPrimitive.Portal>
 	);
 }

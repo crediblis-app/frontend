@@ -18,7 +18,7 @@ export type ButtonProps = InferProps<"button">
 const buttonVariants = tv({
 	base: `flex w-fit items-center justify-center gap-2 rounded-full border border-transparent text-[14px]
 	font-medium select-none focus-visible:outline-2 focus-visible:outline-offset-2
-	focus-visible:outline-crediblis-teal-normal`,
+	focus-visible:outline-crediblis-teal-normal lg:text-[16px]`,
 
 	compoundVariants: [
 		{

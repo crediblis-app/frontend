@@ -53,6 +53,8 @@ function getIconsArray() {
 		"lucide:search-x",
 		"lucide:send",
 		"lucide:bell",
+		"lucide:house",
+		"lucide:rotate-ccw-clock",
 		"lucide:settings",
 		"lucide:shield",
 		"lucide:shield-check",

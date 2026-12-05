@@ -1,4 +1,5 @@
 export * as Accordion from "./accordion";
+export * as Autocomplete from "./autocomplete";
 export * as Avatar from "./avatar";
 export { Badge } from "./badge";
 export { Button } from "./button";

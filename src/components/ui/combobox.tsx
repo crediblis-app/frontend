@@ -130,24 +130,21 @@ function ComboboxTrigger(props: ShadcnButtonProps & { classNames?: { base?: stri
 	}, [setWidth]);
 
 	return (
-		<Popover.Trigger asChild={true}>
-			<button
-				type="button"
-				{...restOfProps}
-				className={cnMerge(shadcnButtonVariants({ className, variant: "outline" }), classNames?.base)}
-				ref={elementRef}
-			>
-				{children ?? (
-					<span className="flex w-full items-center justify-between gap-2">
-						{value ? data.find((item) => item.value === value)?.label : `Select ${type}...`}
+		<Popover.Trigger
+			{...restOfProps}
+			className={cnMerge(shadcnButtonVariants({ className, variant: "outline" }), classNames?.base)}
+			ref={elementRef}
+		>
+			{children ?? (
+				<span className="flex w-full items-center justify-between gap-2">
+					{value ? data.find((item) => item.value === value)?.label : `Select ${type}...`}
 
-						<IconBox
-							icon="lucide:chevrons-up-down"
-							className={cnMerge("size-4 shrink-0 text-shadcn-muted-foreground", classNames?.icon)}
-						/>
-					</span>
-				)}
-			</button>
+					<IconBox
+						icon="lucide:chevrons-up-down"
+						className={cnMerge("size-4 shrink-0 text-shadcn-muted-foreground", classNames?.icon)}
+					/>
+				</span>
+			)}
 		</Popover.Trigger>
 	);
 }

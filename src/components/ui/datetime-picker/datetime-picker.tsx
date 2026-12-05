@@ -73,21 +73,18 @@ export function DateTimePicker(props: DatePickerProps) {
 
 	return (
 		<Popover.Root open={isOpen} onOpenChange={setIsOpen}>
-			<Popover.Trigger asChild={true}>
-				<button
-					type="button"
-					className={cnMerge(
-						shadcnButtonVariants({ variant: "outline" }),
-						"w-full justify-between text-[14px] font-medium text-black",
-						className
-					)}
-				>
-					<span className={cnJoin(!date && "text-crediblis-grey-normal/70")}>
-						{date ? format(date, dateFormats?.visibleDate ?? "PPP") : placeholder}
-					</span>
+			<Popover.Trigger
+				className={cnMerge(
+					shadcnButtonVariants({ variant: "outline" }),
+					"w-full justify-between text-[14px] font-medium text-black",
+					className
+				)}
+			>
+				<span className={cnJoin(!date && "text-crediblis-grey-normal/70")}>
+					{date ? format(date, dateFormats?.visibleDate ?? "PPP") : placeholder}
+				</span>
 
-					<IconBox icon="lucide:calendar-clock" className="size-5 text-crediblis-grey-normal" />
-				</button>
+				<IconBox icon="lucide:calendar-clock" className="size-5 text-crediblis-grey-normal" />
 			</Popover.Trigger>
 
 			<Popover.Content className="flex w-fit rounded-[10px] p-0">

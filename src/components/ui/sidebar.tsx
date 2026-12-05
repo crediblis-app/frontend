@@ -476,7 +476,7 @@ function SidebarSeparator(props: React.ComponentProps<typeof SeparatorPrimitive>
 		<SeparatorPrimitive
 			data-slot="sidebar-separator"
 			data-sidebar="separator"
-			className={cnMerge("mx-2 w-auto bg-shadcn-sidebar-border", className)}
+			className={cnMerge("mx-2 w-auto bg-shadcn-sidebar-border", className as string)}
 			{...restOfProps}
 		/>
 	);
@@ -676,7 +676,7 @@ function SidebarMenuButton(
 
 	return (
 		<Tooltip.Root>
-			<Tooltip.Trigger asChild={true}>{button}</Tooltip.Trigger>
+			<Tooltip.Trigger render={button} />
 
 			<Tooltip.Content
 				side="right"

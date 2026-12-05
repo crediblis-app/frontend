@@ -20,8 +20,9 @@ function CommandRoot(props: React.ComponentProps<typeof CommandPrimitive>) {
 }
 
 function CommandDialog(
-	props: Pick<React.ComponentProps<typeof DialogPrimitive.Content>, "withCloseButton">
-		& React.ComponentProps<typeof DialogPrimitive.Root> & {
+	props: Omit<React.ComponentProps<typeof DialogPrimitive.Root>, "children">
+		& Pick<React.ComponentProps<typeof DialogPrimitive.Content>, "withCloseButton"> & {
+			children: React.ReactNode;
 			className?: string;
 			description?: string;
 			title?: string;

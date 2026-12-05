@@ -1,6 +1,6 @@
 "use client";
 
-import { Select as SelectPrimitive } from "radix-ui";
+import { Select as SelectPrimitive } from "@base-ui/react";
 import { cnMerge } from "@/lib/utils/cn";
 import { IconBox } from "../common/IconBox";
 
@@ -42,107 +42,130 @@ function SelectTrigger(
 				[&_svg:not([class*='text-'])]:text-shadcn-muted-foreground`,
 				size === "sm" && "h-8",
 				size === "default" && "h-9",
-				className,
+				className as string,
 				classNames?.base
 			)}
 			{...restOfProps}
 		>
 			{children}
 
-			<SelectPrimitive.Icon asChild={true}>
-				<IconBox
-					// eslint-disable-next-line ts-eslint/no-unnecessary-condition
-					icon={(icon as never) ?? "lucide:chevron-down"}
-					className={cnMerge("size-4 opacity-50", classNames?.icon)}
-				/>
-			</SelectPrimitive.Icon>
+			<SelectPrimitive.Icon
+				render={
+					<IconBox
+						// eslint-disable-next-line ts-eslint/no-unnecessary-condition
+						icon={(icon as never) ?? "lucide:chevron-down"}
+						className={cnMerge("size-4 opacity-50", classNames?.icon)}
+					/>
+				}
+			/>
 		</SelectPrimitive.Trigger>
 	);
 }
 
-function SelectScrollUpButton(props: React.ComponentProps<typeof SelectPrimitive.ScrollUpButton>) {
+function SelectScrollUpButton(props: React.ComponentProps<typeof SelectPrimitive.ScrollUpArrow>) {
 	const { className, ...restOfProps } = props;
 
 	return (
-		<SelectPrimitive.ScrollUpButton
+		<SelectPrimitive.ScrollUpArrow
 			data-slot="select-scroll-up-button"
-			className={cnMerge("flex cursor-default items-center justify-center py-1", className)}
+			className={cnMerge(
+				"top-0 flex w-full cursor-default items-center justify-center py-1",
+				className as string
+			)}
 			{...restOfProps}
 		>
 			<IconBox icon="lucide:chevron-up" className="size-4" />
-		</SelectPrimitive.ScrollUpButton>
+		</SelectPrimitive.ScrollUpArrow>
 	);
 }
 
-function SelectScrollDownButton(props: React.ComponentProps<typeof SelectPrimitive.ScrollDownButton>) {
+function SelectScrollDownButton(props: React.ComponentProps<typeof SelectPrimitive.ScrollDownArrow>) {
 	const { className, ...restOfProps } = props;
 
 	return (
-		<SelectPrimitive.ScrollDownButton
+		<SelectPrimitive.ScrollDownArrow
 			data-slot="select-scroll-down-button"
-			className={cnMerge("flex cursor-default items-center justify-center py-1", className)}
+			className={cnMerge(
+				"bottom-0 flex w-full cursor-default items-center justify-center py-1",
+				className as string
+			)}
 			{...restOfProps}
 		>
 			<IconBox icon="lucide:chevron-down" className="size-4" />
-		</SelectPrimitive.ScrollDownButton>
+		</SelectPrimitive.ScrollDownArrow>
 	);
 }
 
 function SelectContent(
-	props: React.ComponentProps<typeof SelectPrimitive.Content> & {
-		classNames?: { base?: string; viewport?: string };
-	}
+	props: Pick<
+		React.ComponentProps<typeof SelectPrimitive.Positioner>,
+		"align" | "alignItemWithTrigger" | "alignOffset" | "side" | "sideOffset"
+	>
+		& React.ComponentProps<typeof SelectPrimitive.Popup> & {
+			classNames?: { base?: string; list?: string };
+		}
 ) {
-	const { children, className, classNames, position = "popper", ...restOfProps } = props;
+	const {
+		align = "center",
+		alignItemWithTrigger = false,
+		alignOffset = 0,
+		children,
+		className,
+		classNames,
+		side = "bottom",
+		sideOffset = 4,
+		...restOfProps
+	} = props;
 
 	return (
 		<SelectPrimitive.Portal>
-			<SelectPrimitive.Content
-				data-slot="select-content"
-				className={cnMerge(
-					`relative z-50 max-h-(--radix-select-content-available-height) min-w-32
-					origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto
-					rounded-md border border-transparent bg-shadcn-popover text-shadcn-popover-foreground
-					shadow-xl shadow-black/20 data-[side=bottom]:slide-in-from-top-2
-					data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2
-					data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out
-					data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in
-					data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95`,
-					position === "popper"
-						&& `data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1
-						data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1`,
-					[className, classNames?.base]
-				)}
-				position={position}
-				{...restOfProps}
+			<SelectPrimitive.Positioner
+				side={side}
+				sideOffset={sideOffset}
+				align={align}
+				alignOffset={alignOffset}
+				alignItemWithTrigger={alignItemWithTrigger}
+				className="isolate z-50"
 			>
-				<SelectScrollUpButton />
-
-				<SelectPrimitive.Viewport
+				<SelectPrimitive.Popup
+					data-slot="select-content"
+					data-align-trigger={alignItemWithTrigger}
 					className={cnMerge(
-						"flex flex-col p-1",
-						position === "popper"
-							&& `h-(--radix-select-trigger-height) w-full min-w-(--radix-select-trigger-width)
-							scroll-my-1`,
-						classNames?.viewport
+						`relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-32
+						origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-md border
+						border-transparent bg-shadcn-popover text-shadcn-popover-foreground shadow-xl
+						shadow-black/20 data-[align-trigger=true]:animate-none
+						data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2
+						data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2
+						data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out
+						data-closed:fade-out-0 data-closed:zoom-out-95`,
+						className as string,
+						classNames?.base
 					)}
+					{...restOfProps}
 				>
-					{children}
-				</SelectPrimitive.Viewport>
+					<SelectScrollUpButton />
 
-				<SelectScrollDownButton />
-			</SelectPrimitive.Content>
+					<SelectPrimitive.List
+						className={cnMerge("flex scroll-my-1 flex-col p-1", classNames?.list)}
+					>
+						{children}
+					</SelectPrimitive.List>
+
+					<SelectScrollDownButton />
+				</SelectPrimitive.Popup>
+			</SelectPrimitive.Positioner>
 		</SelectPrimitive.Portal>
 	);
 }
 
-function SelectLabel(props: React.ComponentProps<typeof SelectPrimitive.Label>) {
+function SelectLabel(props: React.ComponentProps<typeof SelectPrimitive.GroupLabel>) {
 	const { className, ...restOfProps } = props;
 
 	return (
-		<SelectPrimitive.Label
+		<SelectPrimitive.GroupLabel
 			data-slot="select-label"
-			className={cnMerge("px-2 py-1.5 text-xs text-shadcn-muted-foreground", className)}
+			className={cnMerge("px-2 py-1.5 text-xs text-shadcn-muted-foreground", className as string)}
 			{...restOfProps}
 		/>
 	);
@@ -158,16 +181,14 @@ function SelectItem(
 			data-slot="select-item"
 			className={cnMerge(
 				`relative flex w-full cursor-default items-center gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm
-				outline-hidden select-none data-[state=checked]:bg-shadcn-primary/10
-				data-[state=checked]:text-shadcn-primary
-				data-[state=checked]:data-highlighted:bg-shadcn-primary/15
-				data-[state=unchecked]:data-highlighted:bg-shadcn-accent
-				data-[state=unchecked]:data-highlighted:text-shadcn-accent-foreground
-				data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none
-				[&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4
-				[&_svg:not([class*='text-'])]:text-shadcn-muted-foreground *:[span]:last:flex
-				*:[span]:last:items-center *:[span]:last:gap-2`,
-				className
+				outline-hidden select-none not-data-selected:data-highlighted:bg-shadcn-accent
+				not-data-selected:data-highlighted:text-shadcn-accent-foreground
+				data-selected:bg-shadcn-primary/10 data-selected:text-shadcn-primary
+				data-selected:data-highlighted:bg-shadcn-primary/15 data-disabled:pointer-events-none
+				data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0
+				[&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-shadcn-muted-foreground
+				*:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2`,
+				className as string
 			)}
 			{...restOfProps}
 		>
@@ -189,7 +210,7 @@ function SelectSeparator(props: React.ComponentProps<typeof SelectPrimitive.Sepa
 
 	return (
 		<SelectPrimitive.Separator
-			className={cnMerge("pointer-events-none -mx-1 my-1 h-px bg-shadcn-border", className)}
+			className={cnMerge("pointer-events-none -mx-1 my-1 h-px bg-shadcn-border", className as string)}
 			{...restOfProps}
 		/>
 	);

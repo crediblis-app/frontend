@@ -1,89 +1,67 @@
+import { Tabs as TabsPrimitive } from "@animate-ui/react/primitives/base-ui";
 import { cnMerge } from "@/lib/utils/cn";
-import * as TabsPrimitive from "../primitives/tabs";
 
 function TabsRoot(props: React.ComponentProps<typeof TabsPrimitive.Root>) {
 	const { className, ...restOfProps } = props;
 
-	return <TabsPrimitive.Root className={cnMerge("flex flex-col gap-2", className)} {...restOfProps} />;
-}
-
-function TabsList(
-	props: React.ComponentProps<typeof TabsPrimitive.List> & {
-		classNames?: {
-			highlight?: string;
-			list?: string;
-		};
-	}
-) {
-	const { className, classNames, ...restOfProps } = props;
-
 	return (
-		<TabsPrimitive.Highlight
-			className={cnMerge(
-				"absolute inset-0 z-0 rounded-md border border-transparent bg-shadcn-background shadow-sm",
-				classNames?.highlight
-			)}
-		>
-			<TabsPrimitive.List
-				className={cnMerge(
-					`inline-flex h-9 w-fit items-center justify-center rounded-lg bg-shadcn-muted p-1
-					text-shadcn-muted-foreground`,
-					className,
-					classNames?.list
-				)}
-				{...restOfProps}
-			/>
-		</TabsPrimitive.Highlight>
+		<TabsPrimitive.Root
+			data-slot="tabs-root"
+			className={cnMerge("flex flex-col gap-2", className as string)}
+			{...restOfProps}
+		/>
 	);
 }
 
-function TabsTrigger(
-	props: React.ComponentProps<typeof TabsPrimitive.Trigger> & {
-		classNames?: {
-			highlight?: string;
-			trigger?: string;
-		};
-	}
-) {
-	const { className, classNames, ...restOfProps } = props;
-
-	return (
-		<TabsPrimitive.HighlightItem
-			value={restOfProps.value}
-			className={cnMerge("flex-1", classNames?.highlight)}
-		>
-			<TabsPrimitive.Trigger
-				className={cnMerge(
-					`inline-flex h-[calc(100%-1px)] w-full flex-1 items-center justify-center gap-1.5 rounded-md
-					px-2 py-1 text-sm font-medium whitespace-nowrap text-shadcn-muted-foreground
-					transition-colors duration-500 ease-in-out focus-visible:border-shadcn-ring
-					focus-visible:ring-[3px] focus-visible:ring-shadcn-ring/50 focus-visible:outline-1
-					focus-visible:outline-shadcn-ring disabled:pointer-events-none disabled:opacity-50
-					data-[state=active]:text-shadcn-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0
-					[&_svg:not([class*='size-'])]:size-4`,
-					className,
-					classNames?.trigger
-				)}
-				{...restOfProps}
-			/>
-		</TabsPrimitive.HighlightItem>
-	);
-}
-
-function TabsContentList(props: React.ComponentProps<typeof TabsPrimitive.ContentList>) {
-	return <TabsPrimitive.ContentList {...props} />;
-}
-
-function TabsContent(props: React.ComponentProps<typeof TabsPrimitive.Content>) {
+function TabList(props: React.ComponentProps<typeof TabsPrimitive.List>) {
 	const { className, ...restOfProps } = props;
 
-	return <TabsPrimitive.Content className={cnMerge("outline-none", className)} {...restOfProps} />;
+	return (
+		<TabsPrimitive.List
+			data-slot="tabs-list"
+			className={cnMerge(
+				`inline-flex h-9 w-fit items-center justify-center rounded-lg bg-shadcn-muted p-[3px]
+				text-shadcn-muted-foreground`,
+				className as string
+			)}
+			{...restOfProps}
+		/>
+	);
 }
 
-export {
-	TabsRoot as Root,
-	TabsList as List,
-	TabsTrigger as Trigger,
-	TabsContentList as ContentList,
-	TabsContent as Content,
-};
+function TabsTrigger(props: React.ComponentProps<typeof TabsPrimitive.Tab>) {
+	const { className, ...restOfProps } = props;
+
+	return (
+		<TabsPrimitive.Tab
+			data-slot="tabs-trigger"
+			className={cnMerge(
+				`inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md border
+				border-transparent px-2 py-1 text-sm font-medium whitespace-nowrap text-shadcn-foreground
+				transition-[color,box-shadow] focus-visible:border-shadcn-ring focus-visible:ring-[3px]
+				focus-visible:ring-shadcn-ring/50 focus-visible:outline-1 focus-visible:outline-shadcn-ring
+				disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none
+				aria-disabled:opacity-50 dark:text-shadcn-muted-foreground data-active:bg-shadcn-background
+				data-active:shadow-sm dark:data-active:border-shadcn-input dark:data-active:bg-shadcn-input/30
+				dark:data-active:text-shadcn-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0
+				[&_svg:not([class*='size-'])]:size-4`,
+				className as string
+			)}
+			{...restOfProps}
+		/>
+	);
+}
+
+function TabsContent(props: React.ComponentProps<typeof TabsPrimitive.Panel>) {
+	const { className, ...restOfProps } = props;
+
+	return (
+		<TabsPrimitive.Panel
+			data-slot="tabs-content"
+			className={cnMerge("flex-1 outline-none", className as string)}
+			{...restOfProps}
+		/>
+	);
+}
+
+export { TabsRoot as Root, TabList as List, TabsTrigger as Trigger, TabsContent as Content };

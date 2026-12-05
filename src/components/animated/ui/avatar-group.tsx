@@ -1,14 +1,18 @@
 "use client";
 
-import * as motion from "motion/react-client";
-import * as AvatarGroupPrimitive from "@/components/animated/primitives/avatar-group";
+import {
+	AvatarGroup as AvatarGroupPrimitive,
+	AvatarGroupTooltipArrow,
+	AvatarGroupTooltip as AvatarGroupTooltipPrimitive,
+} from "@animate-ui/react/primitives/avatar-group";
+import { motion } from "motion/react";
 import { cnMerge } from "@/lib/utils/cn";
 
-function AvatarGroupRoot(props: React.ComponentProps<typeof AvatarGroupPrimitive.Root>) {
+function AvatarGroupRoot(props: React.ComponentProps<typeof AvatarGroupPrimitive>) {
 	const { className, invertOverlap = true, ...restOfProps } = props;
 
 	return (
-		<AvatarGroupPrimitive.Root
+		<AvatarGroupPrimitive
 			className={cnMerge("-space-x-3", className)}
 			invertOverlap={invertOverlap}
 			{...restOfProps}
@@ -16,23 +20,21 @@ function AvatarGroupRoot(props: React.ComponentProps<typeof AvatarGroupPrimitive
 	);
 }
 
-type AvatarGroupTooltipProps = Omit<
-	React.ComponentProps<typeof AvatarGroupPrimitive.Tooltip>,
-	"asChild"
-> & {
-	children: React.ReactNode;
-	classNames?: {
-		arrow?: string;
-		base?: string;
-	};
-	layout?: "position" | "preserve-aspect" | "size" | boolean;
-};
-
-function AvatarGroupTooltip(props: AvatarGroupTooltipProps) {
+// == Place it inside the avatar it labels; the group pairs them through context
+function AvatarGroupTooltip(
+	props: Omit<React.ComponentProps<typeof AvatarGroupTooltipPrimitive>, "asChild" | "children"> & {
+		children: React.ReactNode;
+		classNames?: {
+			arrow?: string;
+			base?: string;
+		};
+		layout?: "position" | "preserve-aspect" | "size" | boolean;
+	}
+) {
 	const { children, className, classNames, layout = "preserve-aspect", ...restOfProps } = props;
 
 	return (
-		<AvatarGroupPrimitive.Tooltip
+		<AvatarGroupTooltipPrimitive
 			className={cnMerge(
 				"z-50 w-fit rounded-md bg-neutral-900 px-3 py-1.5 text-xs text-balance text-neutral-50",
 				className,
@@ -40,20 +42,11 @@ function AvatarGroupTooltip(props: AvatarGroupTooltipProps) {
 			)}
 			{...restOfProps}
 		>
-			<motion.div layout={layout} className="overflow-hidden">
+			<AvatarGroupTooltipArrow className={cnMerge("size-2.5 fill-neutral-900", classNames?.arrow)} />
+			<motion.p layout={layout} className="whitespace-nowrap">
 				{children}
-			</motion.div>
-
-			<AvatarGroupPrimitive.TooltipArrow
-				className={cnMerge(
-					`size-3 fill-shadcn-primary data-[side=bottom]:translate-y-px
-					data-[side=left]:-translate-x-px data-[side=right]:translate-x-px
-					data-[side=top]:-translate-y-px`,
-					classNames?.arrow
-				)}
-				tipRadius={2}
-			/>
-		</AvatarGroupPrimitive.Tooltip>
+			</motion.p>
+		</AvatarGroupTooltipPrimitive>
 	);
 }
 

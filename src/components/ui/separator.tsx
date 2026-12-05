@@ -1,21 +1,19 @@
 "use client";
 
-import { Separator as SeparatorPrimitive } from "radix-ui";
+import { Separator as SeparatorPrimitive } from "@base-ui/react";
 import { cnMerge } from "@/lib/utils/cn";
 
-function Separator(props: React.ComponentProps<typeof SeparatorPrimitive.Root>) {
-	const { className, decorative = true, orientation = "horizontal", ...restOfProps } = props;
+function Separator(props: React.ComponentProps<typeof SeparatorPrimitive>) {
+	const { className, orientation = "horizontal", ...restOfProps } = props;
 
 	return (
-		<SeparatorPrimitive.Root
+		<SeparatorPrimitive
 			data-slot="separator"
-			decorative={decorative}
 			orientation={orientation}
 			className={cnMerge(
-				`shrink-0 bg-shadcn-border data-[orientation=horizontal]:h-px
-				data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full
-				data-[orientation=vertical]:w-px`,
-				className
+				`shrink-0 bg-shadcn-border data-horizontal:h-px data-horizontal:w-full data-vertical:w-px
+				data-vertical:self-stretch`,
+				className as string
 			)}
 			{...restOfProps}
 		/>

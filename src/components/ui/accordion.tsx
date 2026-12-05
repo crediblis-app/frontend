@@ -1,6 +1,6 @@
 "use client";
 
-import { Accordion as AccordionPrimitive } from "radix-ui";
+import { Accordion as AccordionPrimitive } from "@base-ui/react";
 import { cnMerge } from "@/lib/utils/cn";
 import { IconBox } from "../common/IconBox";
 
@@ -30,8 +30,9 @@ function AccordionTrigger(
 					`flex flex-1 items-start justify-between gap-4 rounded-md text-left text-[14px] font-medium
 					transition-all outline-none focus-visible:border-shadcn-ring focus-visible:ring-[3px]
 					focus-visible:ring-shadcn-ring/50 disabled:pointer-events-none disabled:opacity-50
-					[&[data-state=open]>[data-icon]>svg]:rotate-180 [&[data-state=open]>svg]:rotate-180`,
-					className,
+					aria-disabled:pointer-events-none aria-disabled:opacity-50
+					data-panel-open:[&>[data-icon]>svg]:rotate-180 data-panel-open:[&>svg]:rotate-180`,
+					className as string,
 					classNames?.base
 				)}
 				{...restOfProps}
@@ -53,18 +54,18 @@ function AccordionTrigger(
 	);
 }
 
-function AccordionContent(props: React.ComponentProps<typeof AccordionPrimitive.Content>) {
+function AccordionContent(props: React.ComponentProps<typeof AccordionPrimitive.Panel>) {
 	const { children, className, ...restOfProps } = props;
 
 	return (
-		<AccordionPrimitive.Content
+		<AccordionPrimitive.Panel
 			data-slot="accordion-content"
-			className="overflow-hidden text-[14px] data-[state=closed]:animate-accordion-up
-				data-[state=open]:animate-accordion-down"
+			className="overflow-hidden text-[14px] data-open:animate-accordion-down
+				data-closed:animate-accordion-up"
 			{...restOfProps}
 		>
-			<div className={className}>{children}</div>
-		</AccordionPrimitive.Content>
+			<div className={className as string}>{children}</div>
+		</AccordionPrimitive.Panel>
 	);
 }
 
