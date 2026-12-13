@@ -49,15 +49,14 @@ function SelectTrigger(
 		>
 			{children}
 
-			<SelectPrimitive.Icon
-				render={
-					<IconBox
-						// eslint-disable-next-line ts-eslint/no-unnecessary-condition
-						icon={(icon as never) ?? "lucide:chevron-down"}
-						className={cnMerge("size-4 opacity-50", classNames?.icon)}
-					/>
-				}
-			/>
+			{/* NOTE - IconBox as a child, not `render`: Select.Icon passes its default "▼" child to `render`, which clashes with IconBox's innerHTML */}
+			<SelectPrimitive.Icon className="flex">
+				<IconBox
+					// eslint-disable-next-line ts-eslint/no-unnecessary-condition
+					icon={(icon as never) ?? "lucide:chevron-down"}
+					className={cnMerge("size-4 opacity-50", classNames?.icon)}
+				/>
+			</SelectPrimitive.Icon>
 		</SelectPrimitive.Trigger>
 	);
 }

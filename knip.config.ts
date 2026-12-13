@@ -18,8 +18,6 @@ export default zayne({
 		ignoreDependencies: [
 			"@zayne-labs/callapi",
 			"@zayne-labs/callapi-plugins",
-			"zod",
-			"@hookform/resolvers",
 			// == @responsive-image/react uses @responsive-image/core internally for local images
 			"@responsive-image/core",
 		],

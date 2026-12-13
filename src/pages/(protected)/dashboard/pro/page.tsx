@@ -1,14 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Main } from "@/pages/-components/Main";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/(protected)/dashboard/pro/")({
-	component: ProfessionalHomePage,
+	beforeLoad: () => {
+		// eslint-disable-next-line ts-eslint/only-throw-error -- TanStack Router redirects are thrown
+		throw redirect({ replace: true, to: "/dashboard/pro/requests" });
+	},
 });
-
-function ProfessionalHomePage() {
-	return (
-		<Main>
-			<h1>Professional dashboard</h1>
-		</Main>
-	);
-}

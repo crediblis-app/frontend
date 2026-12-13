@@ -1,7 +1,9 @@
 "use client";
 
+import { useHotkey } from "@tanstack/react-hotkeys";
+import { isBrowser } from "@zayne-labs/toolkit-core";
 import { createCustomContext, useConstant, useControllableState } from "@zayne-labs/toolkit-react";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { tv, type VariantProps } from "tailwind-variants";
 import { Slot } from "@/components/common/slot";
 import { FormInput } from "@/components/ui/form";
@@ -20,9 +22,23 @@ const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
 const SIDEBAR_WIDTH = "256px";
 const SIDEBAR_WIDTH_MOBILE = "288px";
 const SIDEBAR_WIDTH_ICON = "48px";
-const SIDEBAR_KEYBOARD_SHORTCUT = "b";
+const SIDEBAR_KEYBOARD_SHORTCUT = "Mod+B";
+
+const getSavedSidebarOpenState = () => {
+	if (!isBrowser()) return;
+
+	const savedState = document.cookie
+		.split("; ")
+		.find((cookie) => cookie.startsWith(`${SIDEBAR_COOKIE_NAME}=`))
+		?.split("=", 2)[1];
+
+	if (savedState === undefined) return;
+
+	return savedState === "true";
+};
 
 type SidebarContextType = {
+	isCompactWindow: boolean;
 	isMobile: boolean;
 	open: boolean;
 	openMobile: boolean;
@@ -59,12 +75,12 @@ function SidebarProvider(
 			withMobileBreakpoint?: boolean;
 		}
 ) {
-	const isMobileOrTabletWindow = useIsMobile({ mobileBreakpoint: 1000 });
+	const isCompactWindow = useIsMobile({ mobileBreakpoint: 1000 });
 
 	const {
 		children,
 		className,
-		defaultOpen: defaultOpenProp = !isMobileOrTabletWindow,
+		defaultOpen: defaultOpenProp,
 		onOpenChange: onOpenChangeProp,
 		open: openProp,
 		sidebarWidth = SIDEBAR_WIDTH,
@@ -80,10 +96,8 @@ function SidebarProvider(
 	const isMobile = useIsMobile({ enable: withMobileBreakpoint });
 	const [openMobile, setOpenMobile] = useState(false);
 
-	// This is the internal state of the sidebar.
-	// We use openProp and onOpenChangeProp for control from outside the component.
 	const [open, setIsOpen] = useControllableState({
-		defaultProp: defaultOpenProp,
+		defaultProp: defaultOpenProp ?? getSavedSidebarOpenState() ?? !isCompactWindow,
 		onChange: onOpenChangeProp,
 		prop: openProp,
 	});
@@ -94,37 +108,21 @@ function SidebarProvider(
 
 			setIsOpen(openState);
 
-			// This sets the cookie to keep the sidebar state.
 			// eslint-disable-next-line unicorn/no-document-cookie
 			document.cookie = `${SIDEBAR_COOKIE_NAME}=${openState}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`;
 		},
 		[open, setIsOpen]
 	);
 
-	// Helper to toggle the sidebar.
 	const toggleSidebar = useCallback(() => {
 		return isMobile ? setOpenMobile((prev) => !prev) : setOpen((prev) => !prev);
 	}, [isMobile, setOpen, setOpenMobile]);
 
-	// Adds a keyboard shortcut to toggle the sidebar.
-	useEffect(() => {
-		const handleKeyDown = (event: KeyboardEvent) => {
-			if (event.key === SIDEBAR_KEYBOARD_SHORTCUT && (event.metaKey || event.ctrlKey)) {
-				event.preventDefault();
-				toggleSidebar();
-			}
-		};
-
-		window.addEventListener("keydown", handleKeyDown);
-		return () => window.removeEventListener("keydown", handleKeyDown);
-	}, [toggleSidebar]);
-
-	// We add a state so that we can do data-state="expanded" or "collapsed".
-	// This makes it easier to style the sidebar with Tailwind classes.
 	const sidebarState = open ? "expanded" : "collapsed";
 
 	const contextValue = useMemo<SidebarContextType>(
 		() => ({
+			isCompactWindow,
 			isMobile,
 			open,
 			openMobile,
@@ -138,6 +136,7 @@ function SidebarProvider(
 			toggleSidebar,
 		}),
 		[
+			isCompactWindow,
 			isMobile,
 			open,
 			openMobile,
@@ -163,9 +162,8 @@ function SidebarProvider(
 				)}
 				style={
 					{
-						"--sidebar-width": isMobileOrTabletWindow ? sidebarWidth : sidebarWidthDesktop,
-						"--sidebar-width-icon":
-							isMobileOrTabletWindow ? sidebarWidthIcon : sidebarWidthIconDesktop,
+						"--sidebar-width": isCompactWindow ? sidebarWidth : sidebarWidthDesktop,
+						"--sidebar-width-icon": isCompactWindow ? sidebarWidthIcon : sidebarWidthIconDesktop,
 						...style,
 					} as React.CSSProperties
 				}
@@ -200,9 +198,14 @@ function SidebarRoot(
 		...restOfProps
 	} = props;
 
-	const { isMobile, openMobile, setOpenMobile, sidebarWidthMobile, state } = useSidebarContext();
+	const { isMobile, openMobile, setOpenMobile, sidebarWidthMobile, state, toggleSidebar } =
+		useSidebarContext();
 
-	if (collapsible === "none") {
+	const isCollapsible = collapsible !== "none";
+
+	useHotkey(SIDEBAR_KEYBOARD_SHORTCUT, toggleSidebar, { enabled: isCollapsible, ignoreInputs: true });
+
+	if (!isCollapsible) {
 		return (
 			<aside
 				data-slot="sidebar-root"
@@ -221,15 +224,16 @@ function SidebarRoot(
 
 	if (isMobile) {
 		return (
-			<Sheet.Root open={openMobile} onOpenChange={setOpenMobile} {...props}>
+			<Sheet.Root open={openMobile} onOpenChange={setOpenMobile}>
 				<Sheet.Content
+					{...restOfProps}
 					dir={dir}
 					data-slot="sidebar-root"
 					data-sidebar="sidebar"
 					data-mobile="true"
+					withCloseButton={false}
 					className={cnMerge(
-						`w-(--sidebar-width) bg-shadcn-sidebar p-0 text-shadcn-sidebar-foreground
-						[&>button]:hidden`,
+						"w-(--sidebar-width) bg-shadcn-sidebar p-0 text-shadcn-sidebar-foreground",
 						className,
 						classNames?.base
 					)}
@@ -239,6 +243,14 @@ function SidebarRoot(
 						} as React.CSSProperties
 					}
 					side={side}
+					onClick={(event) => {
+						restOfProps.onClick?.(event);
+
+						// == Following a link from the drawer should reveal the page it opens
+						if (event.target instanceof Element && event.target.closest("a[href]")) {
+							setOpenMobile(false);
+						}
+					}}
 				>
 					<Sheet.Header className="sr-only">
 						<Sheet.Title>Sidebar</Sheet.Title>
@@ -264,7 +276,6 @@ function SidebarRoot(
 			data-variant={variant}
 			data-side={side}
 		>
-			{/* This is what handles the sidebar gap on desktop */}
 			<div
 				data-slot="sidebar-gap"
 				className={cnMerge(
@@ -286,7 +297,6 @@ function SidebarRoot(
 					data-[side=right]:right-0
 					data-[side=right]:group-data-[collapsible=offcanvas]:-right-(--sidebar-width)`,
 
-					// Adjust the padding for floating and inset variants.
 					variant === "floating" || variant === "inset" ?
 						`p-2
 							group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4))+2px)]`
@@ -344,7 +354,7 @@ function SidebarTrigger(
 			{...restOfProps}
 		>
 			{children ?? <IconBox icon="lucide:panel-left" className={cnMerge("size-4", classNames?.icon)} />}
-			<div className="sr-only">Toggle Sidebar</div>
+			<span className="sr-only">Toggle Sidebar</span>
 		</button>
 	);
 }
@@ -362,7 +372,6 @@ function SidebarRail(props: React.ComponentProps<"button"> & { side?: "left" | "
 				aria-label="Toggle Sidebar"
 				tabIndex={-1}
 				onClick={toggleSidebar}
-				title="Toggle Sidebar"
 				className={cnMerge(
 					`absolute top-1/2 h-20 w-8 -translate-y-1/2 cursor-pointer transition-[left,right,translate]
 					duration-300 ease-in-out group-data-[state=collapsed]:translate-x-0
@@ -412,7 +421,7 @@ function SidebarRail(props: React.ComponentProps<"button"> & { side?: "left" | "
 	);
 }
 
-export function SidebarInset(props: React.ComponentProps<"main">) {
+function SidebarInset(props: React.ComponentProps<"main">) {
 	const { className, ...restOfProps } = props;
 
 	return (
@@ -494,10 +503,10 @@ function SidebarContent(props: React.ComponentProps<"div">) {
 	);
 }
 
-export function SidebarOverlay(props: React.ComponentProps<"div"> & { enabled?: boolean }) {
-	const { className, enabled = true, ...restOfProps } = props;
+function SidebarOverlay(props: React.ComponentProps<"div"> & { enabled?: boolean }) {
+	const { isCompactWindow, open, setOpen, state } = useSidebarContext();
 
-	const { open, setOpen, state } = useSidebarContext();
+	const { className, enabled = isCompactWindow, ...restOfProps } = props;
 
 	return (
 		<Presence present={enabled && open}>
@@ -616,7 +625,8 @@ const sidebarMenuButtonVariants = tv({
 	text-left text-sm ring-shadcn-sidebar-ring outline-hidden transition-[width,height,padding,gap]
 	duration-300 ease-in-out group-has-data-[sidebar=menu-action]/menu-item:pr-8 focus-visible:ring-2
 	disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none
-	aria-disabled:opacity-50 data-active:bg-shadcn-sidebar-accent
+	aria-disabled:opacity-50 data-[status=active]:bg-shadcn-sidebar-accent
+	data-[status=active]:text-shadcn-sidebar-accent-foreground data-active:bg-shadcn-sidebar-accent
 	data-active:text-shadcn-sidebar-accent-foreground [&>span:last-child]:truncate`,
 
 	defaultVariants: {
@@ -646,7 +656,7 @@ function SidebarMenuButton(
 			tooltip?: string | React.ComponentProps<typeof Tooltip.Content>;
 		}
 ) {
-	let { asChild, className, classNames, isActive, size, tooltip, variant, ...restOfProps } = props;
+	const { asChild, className, classNames, isActive, size, tooltip, variant, ...restOfProps } = props;
 
 	const { isMobile, state } = useSidebarContext();
 
@@ -667,12 +677,7 @@ function SidebarMenuButton(
 		return button;
 	}
 
-	if (typeof tooltip === "string") {
-		// eslint-disable-next-line react/immutability
-		tooltip = {
-			children: tooltip,
-		};
-	}
+	const tooltipProps = typeof tooltip === "string" ? { children: tooltip } : tooltip;
 
 	return (
 		<Tooltip.Root>
@@ -686,7 +691,7 @@ function SidebarMenuButton(
 					arrow: classNames?.tooltipArrow,
 					base: classNames?.tooltipContent,
 				}}
-				{...tooltip}
+				{...tooltipProps}
 			/>
 		</Tooltip.Root>
 	);
@@ -754,7 +759,6 @@ function SidebarMenuSkeleton(
 ) {
 	const { className, showIcon = false, ...restOfProps } = props;
 
-	// Random width between 50 to 90%.
 	const width = useConstant(() => `${Math.floor(Math.random() * 40) + 50}%`);
 
 	return (
@@ -833,7 +837,8 @@ function SidebarMenuSubButton(
 				text-shadcn-sidebar-foreground ring-shadcn-sidebar-ring outline-hidden
 				group-data-[collapsible=icon]:hidden focus-visible:ring-2 disabled:pointer-events-none
 				disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50
-				data-[size=md]:text-sm data-[size=sm]:text-xs data-active:bg-shadcn-sidebar-accent
+				data-[size=md]:text-sm data-[size=sm]:text-xs data-[status=active]:bg-shadcn-sidebar-accent
+				data-[status=active]:text-shadcn-sidebar-accent-foreground data-active:bg-shadcn-sidebar-accent
 				data-active:text-shadcn-sidebar-accent-foreground [&>span:last-child]:truncate
 				[&>svg]:shrink-0`,
 				className

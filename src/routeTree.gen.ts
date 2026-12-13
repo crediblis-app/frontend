@@ -17,13 +17,30 @@ import { Route as protectedDashboardPageRouteImport } from './pages/(protected)/
 import { Route as protectedDashboardAdminLayoutRouteImport } from './pages/(protected)/dashboard/admin/layout'
 import { Route as protectedDashboardPatientLayoutRouteImport } from './pages/(protected)/dashboard/patient/layout'
 import { Route as protectedDashboardProLayoutRouteImport } from './pages/(protected)/dashboard/pro/layout'
+import { Route as protectedDashboardSuperAdminLayoutRouteImport } from './pages/(protected)/dashboard/super-admin/layout'
 import { Route as AuthSigninPageRouteImport } from './pages/auth/signin/page'
 import { Route as AuthSignupPageRouteImport } from './pages/auth/signup/page'
 import { Route as protectedDashboardAdminPageRouteImport } from './pages/(protected)/dashboard/admin/page'
 import { Route as protectedDashboardPatientPageRouteImport } from './pages/(protected)/dashboard/patient/page'
 import { Route as protectedDashboardProPageRouteImport } from './pages/(protected)/dashboard/pro/page'
+import { Route as protectedDashboardSuperAdminPageRouteImport } from './pages/(protected)/dashboard/super-admin/page'
+import { Route as AuthAdminSignupPageRouteImport } from './pages/auth/admin/signup/page'
+import { Route as AuthAdminVerifyEmailPageRouteImport } from './pages/auth/admin/verify-email/page'
+import { Route as AuthProDetailsPageRouteImport } from './pages/auth/pro/details/page'
+import { Route as AuthProSignupPageRouteImport } from './pages/auth/pro/signup/page'
+import { Route as AuthProSubmittedPageRouteImport } from './pages/auth/pro/submitted/page'
+import { Route as AuthProVerifyEmailPageRouteImport } from './pages/auth/pro/verify-email/page'
+import { Route as protectedDashboardAdminProfessionalsPageRouteImport } from './pages/(protected)/dashboard/admin/professionals/page'
+import { Route as protectedDashboardAdminRequestsPageRouteImport } from './pages/(protected)/dashboard/admin/requests/page'
 import { Route as protectedDashboardPatientHistoryPageRouteImport } from './pages/(protected)/dashboard/patient/history/page'
 import { Route as protectedDashboardPatientNotificationsPageRouteImport } from './pages/(protected)/dashboard/patient/notifications/page'
+import { Route as protectedDashboardProProfilePageRouteImport } from './pages/(protected)/dashboard/pro/profile/page'
+import { Route as protectedDashboardProRequestsPageRouteImport } from './pages/(protected)/dashboard/pro/requests/page'
+import { Route as protectedDashboardSuperAdminUsersPageRouteImport } from './pages/(protected)/dashboard/super-admin/users/page'
+import { Route as protectedDashboardAdminRequestsRequestIdPageRouteImport } from './pages/(protected)/dashboard/admin/requests/$requestId/page'
+import { Route as protectedDashboardAdminRequestsRequestIdAssignPageRouteImport } from './pages/(protected)/dashboard/admin/requests/$requestId/assign/page'
+import { Route as protectedDashboardProRequestsRequestIdDeclinePageRouteImport } from './pages/(protected)/dashboard/pro/requests/$requestId/decline/page'
+import { Route as protectedDashboardSuperAdminUsersProfessionalsProfessionalIdPageRouteImport } from './pages/(protected)/dashboard/super-admin/users/professionals/$professionalId/page'
 
 const homeLayoutRoute = homeLayoutRouteImport.update({
   id: '/(home)',
@@ -66,6 +83,12 @@ const protectedDashboardProLayoutRoute =
     path: '/dashboard/pro',
     getParentRoute: () => protectedLayoutRoute,
   } as any)
+const protectedDashboardSuperAdminLayoutRoute =
+  protectedDashboardSuperAdminLayoutRouteImport.update({
+    id: '/dashboard/super-admin',
+    path: '/dashboard/super-admin',
+    getParentRoute: () => protectedLayoutRoute,
+  } as any)
 const AuthSigninPageRoute = AuthSigninPageRouteImport.update({
   id: '/signin/',
   path: '/signin/',
@@ -94,6 +117,55 @@ const protectedDashboardProPageRoute =
     path: '/',
     getParentRoute: () => protectedDashboardProLayoutRoute,
   } as any)
+const protectedDashboardSuperAdminPageRoute =
+  protectedDashboardSuperAdminPageRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => protectedDashboardSuperAdminLayoutRoute,
+  } as any)
+const AuthAdminSignupPageRoute = AuthAdminSignupPageRouteImport.update({
+  id: '/admin/signup/',
+  path: '/admin/signup/',
+  getParentRoute: () => AuthLayoutRoute,
+} as any)
+const AuthAdminVerifyEmailPageRoute =
+  AuthAdminVerifyEmailPageRouteImport.update({
+    id: '/admin/verify-email/',
+    path: '/admin/verify-email/',
+    getParentRoute: () => AuthLayoutRoute,
+  } as any)
+const AuthProDetailsPageRoute = AuthProDetailsPageRouteImport.update({
+  id: '/pro/details/',
+  path: '/pro/details/',
+  getParentRoute: () => AuthLayoutRoute,
+} as any)
+const AuthProSignupPageRoute = AuthProSignupPageRouteImport.update({
+  id: '/pro/signup/',
+  path: '/pro/signup/',
+  getParentRoute: () => AuthLayoutRoute,
+} as any)
+const AuthProSubmittedPageRoute = AuthProSubmittedPageRouteImport.update({
+  id: '/pro/submitted/',
+  path: '/pro/submitted/',
+  getParentRoute: () => AuthLayoutRoute,
+} as any)
+const AuthProVerifyEmailPageRoute = AuthProVerifyEmailPageRouteImport.update({
+  id: '/pro/verify-email/',
+  path: '/pro/verify-email/',
+  getParentRoute: () => AuthLayoutRoute,
+} as any)
+const protectedDashboardAdminProfessionalsPageRoute =
+  protectedDashboardAdminProfessionalsPageRouteImport.update({
+    id: '/professionals/',
+    path: '/professionals/',
+    getParentRoute: () => protectedDashboardAdminLayoutRoute,
+  } as any)
+const protectedDashboardAdminRequestsPageRoute =
+  protectedDashboardAdminRequestsPageRouteImport.update({
+    id: '/requests/',
+    path: '/requests/',
+    getParentRoute: () => protectedDashboardAdminLayoutRoute,
+  } as any)
 const protectedDashboardPatientHistoryPageRoute =
   protectedDashboardPatientHistoryPageRouteImport.update({
     id: '/history/',
@@ -106,6 +178,50 @@ const protectedDashboardPatientNotificationsPageRoute =
     path: '/notifications/',
     getParentRoute: () => protectedDashboardPatientLayoutRoute,
   } as any)
+const protectedDashboardProProfilePageRoute =
+  protectedDashboardProProfilePageRouteImport.update({
+    id: '/profile/',
+    path: '/profile/',
+    getParentRoute: () => protectedDashboardProLayoutRoute,
+  } as any)
+const protectedDashboardProRequestsPageRoute =
+  protectedDashboardProRequestsPageRouteImport.update({
+    id: '/requests/',
+    path: '/requests/',
+    getParentRoute: () => protectedDashboardProLayoutRoute,
+  } as any)
+const protectedDashboardSuperAdminUsersPageRoute =
+  protectedDashboardSuperAdminUsersPageRouteImport.update({
+    id: '/users/',
+    path: '/users/',
+    getParentRoute: () => protectedDashboardSuperAdminLayoutRoute,
+  } as any)
+const protectedDashboardAdminRequestsRequestIdPageRoute =
+  protectedDashboardAdminRequestsRequestIdPageRouteImport.update({
+    id: '/requests/$requestId/',
+    path: '/requests/$requestId/',
+    getParentRoute: () => protectedDashboardAdminLayoutRoute,
+  } as any)
+const protectedDashboardAdminRequestsRequestIdAssignPageRoute =
+  protectedDashboardAdminRequestsRequestIdAssignPageRouteImport.update({
+    id: '/requests/$requestId/assign/',
+    path: '/requests/$requestId/assign/',
+    getParentRoute: () => protectedDashboardAdminLayoutRoute,
+  } as any)
+const protectedDashboardProRequestsRequestIdDeclinePageRoute =
+  protectedDashboardProRequestsRequestIdDeclinePageRouteImport.update({
+    id: '/requests/$requestId/decline/',
+    path: '/requests/$requestId/decline/',
+    getParentRoute: () => protectedDashboardProLayoutRoute,
+  } as any)
+const protectedDashboardSuperAdminUsersProfessionalsProfessionalIdPageRoute =
+  protectedDashboardSuperAdminUsersProfessionalsProfessionalIdPageRouteImport.update(
+    {
+      id: '/users/professionals/$professionalId/',
+      path: '/users/professionals/$professionalId/',
+      getParentRoute: () => protectedDashboardSuperAdminLayoutRoute,
+    } as any,
+  )
 
 export interface FileRoutesByFullPath {
   '/': typeof homePageRoute
@@ -113,14 +229,31 @@ export interface FileRoutesByFullPath {
   '/dashboard/admin': typeof protectedDashboardAdminLayoutRouteWithChildren
   '/dashboard/patient': typeof protectedDashboardPatientLayoutRouteWithChildren
   '/dashboard/pro': typeof protectedDashboardProLayoutRouteWithChildren
+  '/dashboard/super-admin': typeof protectedDashboardSuperAdminLayoutRouteWithChildren
   '/dashboard/': typeof protectedDashboardPageRoute
   '/auth/signin/': typeof AuthSigninPageRoute
   '/auth/signup/': typeof AuthSignupPageRoute
   '/dashboard/admin/': typeof protectedDashboardAdminPageRoute
   '/dashboard/patient/': typeof protectedDashboardPatientPageRoute
   '/dashboard/pro/': typeof protectedDashboardProPageRoute
+  '/dashboard/super-admin/': typeof protectedDashboardSuperAdminPageRoute
+  '/auth/admin/signup/': typeof AuthAdminSignupPageRoute
+  '/auth/admin/verify-email/': typeof AuthAdminVerifyEmailPageRoute
+  '/auth/pro/details/': typeof AuthProDetailsPageRoute
+  '/auth/pro/signup/': typeof AuthProSignupPageRoute
+  '/auth/pro/submitted/': typeof AuthProSubmittedPageRoute
+  '/auth/pro/verify-email/': typeof AuthProVerifyEmailPageRoute
+  '/dashboard/admin/professionals/': typeof protectedDashboardAdminProfessionalsPageRoute
+  '/dashboard/admin/requests/': typeof protectedDashboardAdminRequestsPageRoute
   '/dashboard/patient/history/': typeof protectedDashboardPatientHistoryPageRoute
   '/dashboard/patient/notifications/': typeof protectedDashboardPatientNotificationsPageRoute
+  '/dashboard/pro/profile/': typeof protectedDashboardProProfilePageRoute
+  '/dashboard/pro/requests/': typeof protectedDashboardProRequestsPageRoute
+  '/dashboard/super-admin/users/': typeof protectedDashboardSuperAdminUsersPageRoute
+  '/dashboard/admin/requests/$requestId/': typeof protectedDashboardAdminRequestsRequestIdPageRoute
+  '/dashboard/admin/requests/$requestId/assign/': typeof protectedDashboardAdminRequestsRequestIdAssignPageRoute
+  '/dashboard/pro/requests/$requestId/decline/': typeof protectedDashboardProRequestsRequestIdDeclinePageRoute
+  '/dashboard/super-admin/users/professionals/$professionalId/': typeof protectedDashboardSuperAdminUsersProfessionalsProfessionalIdPageRoute
 }
 export interface FileRoutesByTo {
   '/': typeof homePageRoute
@@ -131,8 +264,24 @@ export interface FileRoutesByTo {
   '/dashboard/admin': typeof protectedDashboardAdminPageRoute
   '/dashboard/patient': typeof protectedDashboardPatientPageRoute
   '/dashboard/pro': typeof protectedDashboardProPageRoute
+  '/dashboard/super-admin': typeof protectedDashboardSuperAdminPageRoute
+  '/auth/admin/signup': typeof AuthAdminSignupPageRoute
+  '/auth/admin/verify-email': typeof AuthAdminVerifyEmailPageRoute
+  '/auth/pro/details': typeof AuthProDetailsPageRoute
+  '/auth/pro/signup': typeof AuthProSignupPageRoute
+  '/auth/pro/submitted': typeof AuthProSubmittedPageRoute
+  '/auth/pro/verify-email': typeof AuthProVerifyEmailPageRoute
+  '/dashboard/admin/professionals': typeof protectedDashboardAdminProfessionalsPageRoute
+  '/dashboard/admin/requests': typeof protectedDashboardAdminRequestsPageRoute
   '/dashboard/patient/history': typeof protectedDashboardPatientHistoryPageRoute
   '/dashboard/patient/notifications': typeof protectedDashboardPatientNotificationsPageRoute
+  '/dashboard/pro/profile': typeof protectedDashboardProProfilePageRoute
+  '/dashboard/pro/requests': typeof protectedDashboardProRequestsPageRoute
+  '/dashboard/super-admin/users': typeof protectedDashboardSuperAdminUsersPageRoute
+  '/dashboard/admin/requests/$requestId': typeof protectedDashboardAdminRequestsRequestIdPageRoute
+  '/dashboard/admin/requests/$requestId/assign': typeof protectedDashboardAdminRequestsRequestIdAssignPageRoute
+  '/dashboard/pro/requests/$requestId/decline': typeof protectedDashboardProRequestsRequestIdDeclinePageRoute
+  '/dashboard/super-admin/users/professionals/$professionalId': typeof protectedDashboardSuperAdminUsersProfessionalsProfessionalIdPageRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -143,14 +292,31 @@ export interface FileRoutesById {
   '/(protected)/dashboard/admin': typeof protectedDashboardAdminLayoutRouteWithChildren
   '/(protected)/dashboard/patient': typeof protectedDashboardPatientLayoutRouteWithChildren
   '/(protected)/dashboard/pro': typeof protectedDashboardProLayoutRouteWithChildren
+  '/(protected)/dashboard/super-admin': typeof protectedDashboardSuperAdminLayoutRouteWithChildren
   '/(protected)/dashboard/': typeof protectedDashboardPageRoute
   '/auth/signin/': typeof AuthSigninPageRoute
   '/auth/signup/': typeof AuthSignupPageRoute
   '/(protected)/dashboard/admin/': typeof protectedDashboardAdminPageRoute
   '/(protected)/dashboard/patient/': typeof protectedDashboardPatientPageRoute
   '/(protected)/dashboard/pro/': typeof protectedDashboardProPageRoute
+  '/(protected)/dashboard/super-admin/': typeof protectedDashboardSuperAdminPageRoute
+  '/auth/admin/signup/': typeof AuthAdminSignupPageRoute
+  '/auth/admin/verify-email/': typeof AuthAdminVerifyEmailPageRoute
+  '/auth/pro/details/': typeof AuthProDetailsPageRoute
+  '/auth/pro/signup/': typeof AuthProSignupPageRoute
+  '/auth/pro/submitted/': typeof AuthProSubmittedPageRoute
+  '/auth/pro/verify-email/': typeof AuthProVerifyEmailPageRoute
+  '/(protected)/dashboard/admin/professionals/': typeof protectedDashboardAdminProfessionalsPageRoute
+  '/(protected)/dashboard/admin/requests/': typeof protectedDashboardAdminRequestsPageRoute
   '/(protected)/dashboard/patient/history/': typeof protectedDashboardPatientHistoryPageRoute
   '/(protected)/dashboard/patient/notifications/': typeof protectedDashboardPatientNotificationsPageRoute
+  '/(protected)/dashboard/pro/profile/': typeof protectedDashboardProProfilePageRoute
+  '/(protected)/dashboard/pro/requests/': typeof protectedDashboardProRequestsPageRoute
+  '/(protected)/dashboard/super-admin/users/': typeof protectedDashboardSuperAdminUsersPageRoute
+  '/(protected)/dashboard/admin/requests/$requestId/': typeof protectedDashboardAdminRequestsRequestIdPageRoute
+  '/(protected)/dashboard/admin/requests/$requestId/assign/': typeof protectedDashboardAdminRequestsRequestIdAssignPageRoute
+  '/(protected)/dashboard/pro/requests/$requestId/decline/': typeof protectedDashboardProRequestsRequestIdDeclinePageRoute
+  '/(protected)/dashboard/super-admin/users/professionals/$professionalId/': typeof protectedDashboardSuperAdminUsersProfessionalsProfessionalIdPageRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -160,14 +326,31 @@ export interface FileRouteTypes {
     | '/dashboard/admin'
     | '/dashboard/patient'
     | '/dashboard/pro'
+    | '/dashboard/super-admin'
     | '/dashboard/'
     | '/auth/signin/'
     | '/auth/signup/'
     | '/dashboard/admin/'
     | '/dashboard/patient/'
     | '/dashboard/pro/'
+    | '/dashboard/super-admin/'
+    | '/auth/admin/signup/'
+    | '/auth/admin/verify-email/'
+    | '/auth/pro/details/'
+    | '/auth/pro/signup/'
+    | '/auth/pro/submitted/'
+    | '/auth/pro/verify-email/'
+    | '/dashboard/admin/professionals/'
+    | '/dashboard/admin/requests/'
     | '/dashboard/patient/history/'
     | '/dashboard/patient/notifications/'
+    | '/dashboard/pro/profile/'
+    | '/dashboard/pro/requests/'
+    | '/dashboard/super-admin/users/'
+    | '/dashboard/admin/requests/$requestId/'
+    | '/dashboard/admin/requests/$requestId/assign/'
+    | '/dashboard/pro/requests/$requestId/decline/'
+    | '/dashboard/super-admin/users/professionals/$professionalId/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -178,8 +361,24 @@ export interface FileRouteTypes {
     | '/dashboard/admin'
     | '/dashboard/patient'
     | '/dashboard/pro'
+    | '/dashboard/super-admin'
+    | '/auth/admin/signup'
+    | '/auth/admin/verify-email'
+    | '/auth/pro/details'
+    | '/auth/pro/signup'
+    | '/auth/pro/submitted'
+    | '/auth/pro/verify-email'
+    | '/dashboard/admin/professionals'
+    | '/dashboard/admin/requests'
     | '/dashboard/patient/history'
     | '/dashboard/patient/notifications'
+    | '/dashboard/pro/profile'
+    | '/dashboard/pro/requests'
+    | '/dashboard/super-admin/users'
+    | '/dashboard/admin/requests/$requestId'
+    | '/dashboard/admin/requests/$requestId/assign'
+    | '/dashboard/pro/requests/$requestId/decline'
+    | '/dashboard/super-admin/users/professionals/$professionalId'
   id:
     | '__root__'
     | '/(home)'
@@ -189,14 +388,31 @@ export interface FileRouteTypes {
     | '/(protected)/dashboard/admin'
     | '/(protected)/dashboard/patient'
     | '/(protected)/dashboard/pro'
+    | '/(protected)/dashboard/super-admin'
     | '/(protected)/dashboard/'
     | '/auth/signin/'
     | '/auth/signup/'
     | '/(protected)/dashboard/admin/'
     | '/(protected)/dashboard/patient/'
     | '/(protected)/dashboard/pro/'
+    | '/(protected)/dashboard/super-admin/'
+    | '/auth/admin/signup/'
+    | '/auth/admin/verify-email/'
+    | '/auth/pro/details/'
+    | '/auth/pro/signup/'
+    | '/auth/pro/submitted/'
+    | '/auth/pro/verify-email/'
+    | '/(protected)/dashboard/admin/professionals/'
+    | '/(protected)/dashboard/admin/requests/'
     | '/(protected)/dashboard/patient/history/'
     | '/(protected)/dashboard/patient/notifications/'
+    | '/(protected)/dashboard/pro/profile/'
+    | '/(protected)/dashboard/pro/requests/'
+    | '/(protected)/dashboard/super-admin/users/'
+    | '/(protected)/dashboard/admin/requests/$requestId/'
+    | '/(protected)/dashboard/admin/requests/$requestId/assign/'
+    | '/(protected)/dashboard/pro/requests/$requestId/decline/'
+    | '/(protected)/dashboard/super-admin/users/professionals/$professionalId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -263,6 +479,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof protectedDashboardProLayoutRouteImport
       parentRoute: typeof protectedLayoutRoute
     }
+    '/(protected)/dashboard/super-admin': {
+      id: '/(protected)/dashboard/super-admin'
+      path: '/dashboard/super-admin'
+      fullPath: '/dashboard/super-admin'
+      preLoaderRoute: typeof protectedDashboardSuperAdminLayoutRouteImport
+      parentRoute: typeof protectedLayoutRoute
+    }
     '/auth/signin/': {
       id: '/auth/signin/'
       path: '/signin'
@@ -298,6 +521,69 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof protectedDashboardProPageRouteImport
       parentRoute: typeof protectedDashboardProLayoutRoute
     }
+    '/(protected)/dashboard/super-admin/': {
+      id: '/(protected)/dashboard/super-admin/'
+      path: '/'
+      fullPath: '/dashboard/super-admin/'
+      preLoaderRoute: typeof protectedDashboardSuperAdminPageRouteImport
+      parentRoute: typeof protectedDashboardSuperAdminLayoutRoute
+    }
+    '/auth/admin/signup/': {
+      id: '/auth/admin/signup/'
+      path: '/admin/signup'
+      fullPath: '/auth/admin/signup/'
+      preLoaderRoute: typeof AuthAdminSignupPageRouteImport
+      parentRoute: typeof AuthLayoutRoute
+    }
+    '/auth/admin/verify-email/': {
+      id: '/auth/admin/verify-email/'
+      path: '/admin/verify-email'
+      fullPath: '/auth/admin/verify-email/'
+      preLoaderRoute: typeof AuthAdminVerifyEmailPageRouteImport
+      parentRoute: typeof AuthLayoutRoute
+    }
+    '/auth/pro/details/': {
+      id: '/auth/pro/details/'
+      path: '/pro/details'
+      fullPath: '/auth/pro/details/'
+      preLoaderRoute: typeof AuthProDetailsPageRouteImport
+      parentRoute: typeof AuthLayoutRoute
+    }
+    '/auth/pro/signup/': {
+      id: '/auth/pro/signup/'
+      path: '/pro/signup'
+      fullPath: '/auth/pro/signup/'
+      preLoaderRoute: typeof AuthProSignupPageRouteImport
+      parentRoute: typeof AuthLayoutRoute
+    }
+    '/auth/pro/submitted/': {
+      id: '/auth/pro/submitted/'
+      path: '/pro/submitted'
+      fullPath: '/auth/pro/submitted/'
+      preLoaderRoute: typeof AuthProSubmittedPageRouteImport
+      parentRoute: typeof AuthLayoutRoute
+    }
+    '/auth/pro/verify-email/': {
+      id: '/auth/pro/verify-email/'
+      path: '/pro/verify-email'
+      fullPath: '/auth/pro/verify-email/'
+      preLoaderRoute: typeof AuthProVerifyEmailPageRouteImport
+      parentRoute: typeof AuthLayoutRoute
+    }
+    '/(protected)/dashboard/admin/professionals/': {
+      id: '/(protected)/dashboard/admin/professionals/'
+      path: '/professionals'
+      fullPath: '/dashboard/admin/professionals/'
+      preLoaderRoute: typeof protectedDashboardAdminProfessionalsPageRouteImport
+      parentRoute: typeof protectedDashboardAdminLayoutRoute
+    }
+    '/(protected)/dashboard/admin/requests/': {
+      id: '/(protected)/dashboard/admin/requests/'
+      path: '/requests'
+      fullPath: '/dashboard/admin/requests/'
+      preLoaderRoute: typeof protectedDashboardAdminRequestsPageRouteImport
+      parentRoute: typeof protectedDashboardAdminLayoutRoute
+    }
     '/(protected)/dashboard/patient/history/': {
       id: '/(protected)/dashboard/patient/history/'
       path: '/history'
@@ -311,6 +597,55 @@ declare module '@tanstack/react-router' {
       fullPath: '/dashboard/patient/notifications/'
       preLoaderRoute: typeof protectedDashboardPatientNotificationsPageRouteImport
       parentRoute: typeof protectedDashboardPatientLayoutRoute
+    }
+    '/(protected)/dashboard/pro/profile/': {
+      id: '/(protected)/dashboard/pro/profile/'
+      path: '/profile'
+      fullPath: '/dashboard/pro/profile/'
+      preLoaderRoute: typeof protectedDashboardProProfilePageRouteImport
+      parentRoute: typeof protectedDashboardProLayoutRoute
+    }
+    '/(protected)/dashboard/pro/requests/': {
+      id: '/(protected)/dashboard/pro/requests/'
+      path: '/requests'
+      fullPath: '/dashboard/pro/requests/'
+      preLoaderRoute: typeof protectedDashboardProRequestsPageRouteImport
+      parentRoute: typeof protectedDashboardProLayoutRoute
+    }
+    '/(protected)/dashboard/super-admin/users/': {
+      id: '/(protected)/dashboard/super-admin/users/'
+      path: '/users'
+      fullPath: '/dashboard/super-admin/users/'
+      preLoaderRoute: typeof protectedDashboardSuperAdminUsersPageRouteImport
+      parentRoute: typeof protectedDashboardSuperAdminLayoutRoute
+    }
+    '/(protected)/dashboard/admin/requests/$requestId/': {
+      id: '/(protected)/dashboard/admin/requests/$requestId/'
+      path: '/requests/$requestId'
+      fullPath: '/dashboard/admin/requests/$requestId/'
+      preLoaderRoute: typeof protectedDashboardAdminRequestsRequestIdPageRouteImport
+      parentRoute: typeof protectedDashboardAdminLayoutRoute
+    }
+    '/(protected)/dashboard/admin/requests/$requestId/assign/': {
+      id: '/(protected)/dashboard/admin/requests/$requestId/assign/'
+      path: '/requests/$requestId/assign'
+      fullPath: '/dashboard/admin/requests/$requestId/assign/'
+      preLoaderRoute: typeof protectedDashboardAdminRequestsRequestIdAssignPageRouteImport
+      parentRoute: typeof protectedDashboardAdminLayoutRoute
+    }
+    '/(protected)/dashboard/pro/requests/$requestId/decline/': {
+      id: '/(protected)/dashboard/pro/requests/$requestId/decline/'
+      path: '/requests/$requestId/decline'
+      fullPath: '/dashboard/pro/requests/$requestId/decline/'
+      preLoaderRoute: typeof protectedDashboardProRequestsRequestIdDeclinePageRouteImport
+      parentRoute: typeof protectedDashboardProLayoutRoute
+    }
+    '/(protected)/dashboard/super-admin/users/professionals/$professionalId/': {
+      id: '/(protected)/dashboard/super-admin/users/professionals/$professionalId/'
+      path: '/users/professionals/$professionalId'
+      fullPath: '/dashboard/super-admin/users/professionals/$professionalId/'
+      preLoaderRoute: typeof protectedDashboardSuperAdminUsersProfessionalsProfessionalIdPageRouteImport
+      parentRoute: typeof protectedDashboardSuperAdminLayoutRoute
     }
   }
 }
@@ -329,11 +664,23 @@ const homeLayoutRouteWithChildren = homeLayoutRoute._addFileChildren(
 
 interface protectedDashboardAdminLayoutRouteChildren {
   protectedDashboardAdminPageRoute: typeof protectedDashboardAdminPageRoute
+  protectedDashboardAdminProfessionalsPageRoute: typeof protectedDashboardAdminProfessionalsPageRoute
+  protectedDashboardAdminRequestsPageRoute: typeof protectedDashboardAdminRequestsPageRoute
+  protectedDashboardAdminRequestsRequestIdPageRoute: typeof protectedDashboardAdminRequestsRequestIdPageRoute
+  protectedDashboardAdminRequestsRequestIdAssignPageRoute: typeof protectedDashboardAdminRequestsRequestIdAssignPageRoute
 }
 
 const protectedDashboardAdminLayoutRouteChildren: protectedDashboardAdminLayoutRouteChildren =
   {
     protectedDashboardAdminPageRoute: protectedDashboardAdminPageRoute,
+    protectedDashboardAdminProfessionalsPageRoute:
+      protectedDashboardAdminProfessionalsPageRoute,
+    protectedDashboardAdminRequestsPageRoute:
+      protectedDashboardAdminRequestsPageRoute,
+    protectedDashboardAdminRequestsRequestIdPageRoute:
+      protectedDashboardAdminRequestsRequestIdPageRoute,
+    protectedDashboardAdminRequestsRequestIdAssignPageRoute:
+      protectedDashboardAdminRequestsRequestIdAssignPageRoute,
   }
 
 const protectedDashboardAdminLayoutRouteWithChildren =
@@ -363,11 +710,20 @@ const protectedDashboardPatientLayoutRouteWithChildren =
 
 interface protectedDashboardProLayoutRouteChildren {
   protectedDashboardProPageRoute: typeof protectedDashboardProPageRoute
+  protectedDashboardProProfilePageRoute: typeof protectedDashboardProProfilePageRoute
+  protectedDashboardProRequestsPageRoute: typeof protectedDashboardProRequestsPageRoute
+  protectedDashboardProRequestsRequestIdDeclinePageRoute: typeof protectedDashboardProRequestsRequestIdDeclinePageRoute
 }
 
 const protectedDashboardProLayoutRouteChildren: protectedDashboardProLayoutRouteChildren =
   {
     protectedDashboardProPageRoute: protectedDashboardProPageRoute,
+    protectedDashboardProProfilePageRoute:
+      protectedDashboardProProfilePageRoute,
+    protectedDashboardProRequestsPageRoute:
+      protectedDashboardProRequestsPageRoute,
+    protectedDashboardProRequestsRequestIdDeclinePageRoute:
+      protectedDashboardProRequestsRequestIdDeclinePageRoute,
   }
 
 const protectedDashboardProLayoutRouteWithChildren =
@@ -375,10 +731,32 @@ const protectedDashboardProLayoutRouteWithChildren =
     protectedDashboardProLayoutRouteChildren,
   )
 
+interface protectedDashboardSuperAdminLayoutRouteChildren {
+  protectedDashboardSuperAdminPageRoute: typeof protectedDashboardSuperAdminPageRoute
+  protectedDashboardSuperAdminUsersPageRoute: typeof protectedDashboardSuperAdminUsersPageRoute
+  protectedDashboardSuperAdminUsersProfessionalsProfessionalIdPageRoute: typeof protectedDashboardSuperAdminUsersProfessionalsProfessionalIdPageRoute
+}
+
+const protectedDashboardSuperAdminLayoutRouteChildren: protectedDashboardSuperAdminLayoutRouteChildren =
+  {
+    protectedDashboardSuperAdminPageRoute:
+      protectedDashboardSuperAdminPageRoute,
+    protectedDashboardSuperAdminUsersPageRoute:
+      protectedDashboardSuperAdminUsersPageRoute,
+    protectedDashboardSuperAdminUsersProfessionalsProfessionalIdPageRoute:
+      protectedDashboardSuperAdminUsersProfessionalsProfessionalIdPageRoute,
+  }
+
+const protectedDashboardSuperAdminLayoutRouteWithChildren =
+  protectedDashboardSuperAdminLayoutRoute._addFileChildren(
+    protectedDashboardSuperAdminLayoutRouteChildren,
+  )
+
 interface protectedLayoutRouteChildren {
   protectedDashboardAdminLayoutRoute: typeof protectedDashboardAdminLayoutRouteWithChildren
   protectedDashboardPatientLayoutRoute: typeof protectedDashboardPatientLayoutRouteWithChildren
   protectedDashboardProLayoutRoute: typeof protectedDashboardProLayoutRouteWithChildren
+  protectedDashboardSuperAdminLayoutRoute: typeof protectedDashboardSuperAdminLayoutRouteWithChildren
   protectedDashboardPageRoute: typeof protectedDashboardPageRoute
 }
 
@@ -389,6 +767,8 @@ const protectedLayoutRouteChildren: protectedLayoutRouteChildren = {
     protectedDashboardPatientLayoutRouteWithChildren,
   protectedDashboardProLayoutRoute:
     protectedDashboardProLayoutRouteWithChildren,
+  protectedDashboardSuperAdminLayoutRoute:
+    protectedDashboardSuperAdminLayoutRouteWithChildren,
   protectedDashboardPageRoute: protectedDashboardPageRoute,
 }
 
@@ -399,11 +779,23 @@ const protectedLayoutRouteWithChildren = protectedLayoutRoute._addFileChildren(
 interface AuthLayoutRouteChildren {
   AuthSigninPageRoute: typeof AuthSigninPageRoute
   AuthSignupPageRoute: typeof AuthSignupPageRoute
+  AuthAdminSignupPageRoute: typeof AuthAdminSignupPageRoute
+  AuthAdminVerifyEmailPageRoute: typeof AuthAdminVerifyEmailPageRoute
+  AuthProDetailsPageRoute: typeof AuthProDetailsPageRoute
+  AuthProSignupPageRoute: typeof AuthProSignupPageRoute
+  AuthProSubmittedPageRoute: typeof AuthProSubmittedPageRoute
+  AuthProVerifyEmailPageRoute: typeof AuthProVerifyEmailPageRoute
 }
 
 const AuthLayoutRouteChildren: AuthLayoutRouteChildren = {
   AuthSigninPageRoute: AuthSigninPageRoute,
   AuthSignupPageRoute: AuthSignupPageRoute,
+  AuthAdminSignupPageRoute: AuthAdminSignupPageRoute,
+  AuthAdminVerifyEmailPageRoute: AuthAdminVerifyEmailPageRoute,
+  AuthProDetailsPageRoute: AuthProDetailsPageRoute,
+  AuthProSignupPageRoute: AuthProSignupPageRoute,
+  AuthProSubmittedPageRoute: AuthProSubmittedPageRoute,
+  AuthProVerifyEmailPageRoute: AuthProVerifyEmailPageRoute,
 }
 
 const AuthLayoutRouteWithChildren = AuthLayoutRoute._addFileChildren(

@@ -1,10 +1,6 @@
 import { createFileRoute, linkOptions, Outlet } from "@tanstack/react-router";
-import { DashboardHeader } from "../-components/DashboardHeader";
-import {
-	DashboardBottomBar,
-	DashboardSidebar,
-	type DashboardNavItem,
-} from "../-components/DashboardNavigation";
+import type { DashboardNavItem } from "../-components/DashboardNavigation";
+import { DashboardShell } from "../-components/DashboardShell";
 
 // TODO - Add the role check in `beforeLoad` once the session comes from the backend
 export const Route = createFileRoute("/(protected)/dashboard/patient")({
@@ -32,15 +28,12 @@ const patientNavItems = [
 
 function PatientLayout() {
 	return (
-		<div className="flex grow gap-8 bg-crediblis-surface-97 px-6 pt-6 pb-30 lg:px-18 lg:py-10">
-			<DashboardSidebar items={patientNavItems} className="max-lg:hidden" />
-
-			<div className="flex min-w-0 grow flex-col gap-4 lg:gap-8">
-				<DashboardHeader />
-				<Outlet />
-			</div>
-
-			<DashboardBottomBar items={patientNavItems} className="lg:hidden" />
-		</div>
+		<DashboardShell
+			header={{ description: "How can we help you today?", title: "Hi, Sarah!" }}
+			navItems={patientNavItems}
+			user={{ initials: "CS", name: "Clement Sarah" }}
+		>
+			<Outlet />
+		</DashboardShell>
 	);
 }

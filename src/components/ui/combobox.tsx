@@ -108,7 +108,6 @@ function ComboboxTrigger(props: ShadcnButtonProps & { classNames?: { base?: stri
 	const elementRef = useRef<HTMLButtonElement>(null);
 
 	useEffect(() => {
-		// Create a ResizeObserver to detect width changes
 		const resizeObserver = new ResizeObserver((entries) => {
 			for (const entry of entries) {
 				const newWidth = (entry.target as HTMLElement).offsetWidth;
@@ -123,7 +122,6 @@ function ComboboxTrigger(props: ShadcnButtonProps & { classNames?: { base?: stri
 			resizeObserver.observe(elementRef.current);
 		}
 
-		// Clean up the observer when component unmounts
 		return () => {
 			resizeObserver.disconnect();
 		};
@@ -182,9 +180,7 @@ function ComboboxInput(
 	const [value, onValueChange] = useControllableState({
 		defaultProp: defaultValue ?? inputValue,
 		onChange: (newValue) => {
-			// Sync with context state
 			setInputValue(newValue);
-			// Call external onChange if provided
 			controlledOnValueChange?.(newValue);
 		},
 		prop: controlledValue,

@@ -115,7 +115,7 @@ function ExploreCard(props: (typeof exploreCareData)[number]) {
 				</header>
 
 				<Button
-					theme="primary-outline"
+					theme={isAvailableForBooking ? "primary-outline" : "secondary-outline"}
 					size="full-width"
 					disabled={!isAvailableForBooking}
 					className="mt-auto"

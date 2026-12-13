@@ -18,5 +18,6 @@ export * as ScrollArea from "./scroll-area";
 export * as Select from "./select";
 export * as Sidebar from "./sidebar";
 export { Skeleton } from "./skeleton";
+export * as Table from "./table";
 export * as Tabs from "./tabs";
 export * as Tooltip from "./tooltip";

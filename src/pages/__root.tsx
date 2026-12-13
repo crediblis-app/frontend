@@ -4,9 +4,9 @@ import { TanStackDevtools } from "@tanstack/react-devtools";
 import type { QueryClient } from "@tanstack/react-query";
 import { createRootRouteWithContext, HeadContent, Scripts } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
-import { Toaster } from "sonner";
 import fontsCss from "@/assets/css/fonts.css?url";
 import poppinsFont from "@/assets/fonts/poppins_variable_wght-normal.woff2?url";
+import { SonnerToaster } from "@/components/common/Toaster";
 import { ReactQueryDevtoolsPlugin } from "@/lib/react-query/devtools";
 import appCss from "../../tailwind.css?url";
 import { ErrorPage } from "./-components/ErrorPage";
@@ -51,7 +51,7 @@ function RootShellPage(props: { children: React.ReactNode }) {
 			<body className="isolate flex min-h-svh flex-col">
 				{children}
 
-				<Toaster richColors={true} />
+				<SonnerToaster />
 
 				<TanStackDevtools
 					config={{ position: "bottom-right" }}

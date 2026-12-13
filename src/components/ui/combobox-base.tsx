@@ -35,8 +35,10 @@ function ComboboxIcon(props: React.ComponentProps<typeof ComboboxPrimitive.Icon>
 	);
 }
 
-function ComboboxTrigger(props: React.ComponentProps<typeof ComboboxPrimitive.Trigger>) {
-	const { children, className, ...restOfProps } = props;
+function ComboboxTrigger(
+	props: React.ComponentProps<typeof ComboboxPrimitive.Trigger> & { icon?: React.ReactNode }
+) {
+	const { children, className, icon, ...restOfProps } = props;
 
 	return (
 		<ComboboxPrimitive.Trigger
@@ -45,7 +47,7 @@ function ComboboxTrigger(props: React.ComponentProps<typeof ComboboxPrimitive.Tr
 			{...restOfProps}
 		>
 			{children}
-			<ComboboxIcon />
+			<ComboboxIcon>{icon}</ComboboxIcon>
 		</ComboboxPrimitive.Trigger>
 	);
 }

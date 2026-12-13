@@ -10,6 +10,7 @@ Apply these conventions to all changes unless a more specific `AGENTS.md` exists
 - VitaStock (`../../vitastock/apps/frontend`) is the reference codebase. Follow its patterns unless TanStack Start/Router gives a better-fitting equivalent; when diverging, say so and why.
 - Treat Figma screens, screenshots and product notes as source material. Do not invent missing flows or approximate a visible design.
 - Once the backend exists, derive request, response and form types from its API schema. Do not hand-write backend contract types.
+- Port from VitaStock deliberately: drop what TanStack Start makes redundant (Next-only directives in `src/pages`, nuqs, manual loading/error branches that the router's pending/error components already cover), and say what was dropped.
 
 ## Working Discipline
 
@@ -27,7 +28,9 @@ Apply these conventions to all changes unless a more specific `AGENTS.md` exists
 - Public pages under `(home)` are server-rendered. `(protected)` and `auth` set `ssr: false` with `SplashScreen` as `pendingComponent`; children inherit it.
 - Auth and role guards belong in `beforeLoad` on the layout that owns the boundary: the session guard on `(protected)/layout.tsx`, role checks on each role layout. Throw `redirect(...)`.
 - Router-wide defaults (`defaultErrorComponent`, `defaultNotFoundComponent`, preload settings) live in `src/router.tsx`.
-- Use `NavLinkEphemeral` (wrapping a `Button`) for declarative navigation instead of button-driven `navigate` calls. Use `linkOptions` for link data defined outside JSX.
+- Use `NavLinkEphemeral` (wrapping a `Button`) for declarative navigation instead of button-driven `navigate` calls. Link or navigation data defined outside JSX (nav items, back links, redirect targets shared with `navigate`) always goes through `linkOptions`; never a plain or `as const` object.
+- Server data goes through `queryOptions`/`mutationOptions` in `src/lib/react-query`. Routes prefetch in `loader` with `context.queryClient.query({ ...someQuery(), staleTime: "static" })` and components read with `useSuspenseQuery`. Until an endpoint exists, the `queryFn`/`mutationFn` calls `src/lib/api/mockApi.ts`, never inline dummy data in a page.
+- Tables use the TanStack Table data-table (`useDataTable`, `createDataTableColumnHelper`, `DashboardDataTable`), with column defs and `globalFilter`/column filters, not hand-built rows or manual filtering.
 - Route-owned URL state (search, filters, tabs) uses the route's `validateSearch` and typed search params, not hand-built query strings or React state.
 
 ## Placement And Ownership

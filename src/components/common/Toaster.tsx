@@ -1,17 +1,28 @@
 import { Toaster as Sonner } from "sonner";
 import { IconBox } from "@/components/common/IconBox";
+import { cnJoin } from "@/lib/utils/cn";
 
 type ToasterProps = React.ComponentProps<typeof Sonner>;
 
-function ToastIcon(props: { type: "error" | "success" }) {
+const toastIconDetails = {
+	error: { className: "bg-crediblis-red", icon: "lucide:triangle-exclamation-point" },
+	info: { className: "bg-crediblis-teal-normal", icon: "lucide:info" },
+	success: { className: "bg-crediblis-green-normal", icon: "lucide:check" },
+} as const;
+
+function ToastIcon(props: { type: keyof typeof toastIconDetails }) {
 	const { type } = props;
 
+	const { className, icon } = toastIconDetails[type];
+
 	return (
-		<span className="grid size-8 shrink-0 place-items-center rounded-md bg-white/15">
-			<IconBox
-				icon={type === "success" ? "lucide:circle-check" : "lucide:triangle-exclamation-point"}
-				className="size-4.5 text-white"
-			/>
+		<span
+			className={cnJoin(
+				"grid size-8 shrink-0 place-items-center rounded-full text-crediblis-white",
+				className
+			)}
+		>
+			<IconBox icon={icon} className="size-4" />
 		</span>
 	);
 }
@@ -21,26 +32,29 @@ const SonnerToaster = (props: ToasterProps) => {
 		<Sonner
 			closeButton={true}
 			theme="light"
-			position="bottom-right"
+			// NOTE - Top so toasts don't cover the dashboard's mobile bottom bar
+			position="top-right"
 			icons={{
+				close: <IconBox icon="lucide:x" className="size-4" />,
 				error: <ToastIcon type="error" />,
+				info: <ToastIcon type="info" />,
 				success: <ToastIcon type="success" />,
 			}}
-			duration={3000}
+			duration={4000}
 			visibleToasts={3}
 			toastOptions={{
 				classNames: {
-					actionButton: `ml-auto shrink-0 rounded-md bg-white px-3 py-1.5 text-[13px] font-bold
-					text-crediblis-teal-normal hover:bg-white/90`,
-					closeButton: `absolute -top-2 -right-2 grid size-5 place-items-center rounded-[50%]
-					bg-black/25! text-white! backdrop-blur-lg`,
-					default: "border-crediblis-teal-normal bg-crediblis-teal-normal",
-					description: "text-[13px] leading-5 text-white/80",
-					error: "border-sonner-error-border bg-sonner-error-bg",
-					success: "border-crediblis-teal-normal bg-crediblis-teal-normal",
-					title: "text-[14px] leading-5 font-semibold text-white",
-					toast: `flex min-h-[60px] w-[calc(100vw-32px)] max-w-[300px] items-center gap-3
-					rounded-[8px] border px-3 py-2.5 text-white shadow-md md:max-w-[400px]`,
+					actionButton: `ml-auto shrink-0 rounded-[60px] bg-crediblis-teal-normal px-4 py-2
+					text-[12px] font-medium text-crediblis-white hover:bg-crediblis-teal-normal-hover`,
+					closeButton: `absolute top-1/2 right-3 grid size-7 -translate-y-1/2 place-items-center
+					rounded-full text-crediblis-grey-normal hover:bg-crediblis-surface-97
+					hover:text-crediblis-grey-dark-hover`,
+					content: "flex min-w-0 flex-col gap-1",
+					description: "text-[12px]/4.5 text-crediblis-grey-normal lg:text-[14px]/5",
+					title: "text-[14px]/5 font-semibold text-crediblis-grey-dark-hover",
+					toast: `flex w-[calc(100vw-32px)] items-center gap-3 rounded-[16px] border
+					border-crediblis-grey-light bg-crediblis-white py-4 pr-12 pl-4 font-poppins shadow-lg
+					shadow-crediblis-grey-dark-hover/10 sm:max-w-[380px]`,
 				},
 				unstyled: true,
 			}}

@@ -13,6 +13,7 @@ const dashboardLinks = [
 	{ label: "Patient dashboard", linkOptions: linkOptions({ to: "/dashboard/patient" }) },
 	{ label: "Admin dashboard", linkOptions: linkOptions({ to: "/dashboard/admin" }) },
 	{ label: "Professional dashboard", linkOptions: linkOptions({ to: "/dashboard/pro" }) },
+	{ label: "Super admin dashboard", linkOptions: linkOptions({ to: "/dashboard/super-admin" }) },
 ] as const;
 
 function HomePage() {
@@ -22,7 +23,7 @@ function HomePage() {
 
 			<ForWithWrapper
 				as="nav"
-				className="flex flex-col items-center gap-3 sm:flex-row"
+				className="flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:justify-center"
 				each={dashboardLinks}
 				renderItem={(link) => (
 					<NavLinkEphemeral key={link.linkOptions.to} {...link.linkOptions}>

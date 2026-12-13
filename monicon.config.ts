@@ -13,6 +13,7 @@ function getIconsArray() {
 		"lucide:chevron-up",
 		"lucide:check",
 		"lucide:circle-check",
+		"lucide:info",
 		"lucide:chevron-down",
 		"radix-icons:dash",
 		"radix-icons:dot-filled",
@@ -101,5 +102,8 @@ function getIconsArray() {
 		"lucide:clipboard-list",
 		"lucide:circle-dollar-sign",
 		"tabler:currency-naira",
+		"lucide:file-text",
+		"lucide:upload",
+		"mingcute:loading-4-fill",
 	];
 }

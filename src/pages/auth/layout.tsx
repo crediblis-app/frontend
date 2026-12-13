@@ -10,7 +10,7 @@ export const Route = createFileRoute("/auth")({
 
 function AuthLayout() {
 	return (
-		<Main>
+		<Main className="items-center bg-crediblis-surface-97 px-6 py-12 lg:justify-center">
 			<Outlet />
 		</Main>
 	);

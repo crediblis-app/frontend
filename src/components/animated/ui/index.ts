@@ -6,3 +6,5 @@ export * as RadioGroupAnimated from "./radio-group";
 export * as TabsAnimated from "./tabs";
 export * as TooltipAnimated from "./tooltip";
 export * as ComboboxBaseAnimated from "./combobox-base";
+export * as CarouselAnimated from "./carousel";
+export * as SidebarAnimated from "./sidebar";
