@@ -140,7 +140,6 @@ function SuperAdminUsersPage() {
 				</div>
 
 				<TabsAnimated.ContentList>
-					{/* NOTE - `.map` instead of `For`: animate-ui's TabsContents reads the `value` prop of its direct children to find the active pane */}
 					{userTabs.map((userTab) => (
 						<TabsAnimated.Content key={userTab.value} value={userTab.value}>
 							{userTab.content}
@@ -326,8 +325,8 @@ function RemoveAdminButton(props: { admin: Admin }) {
 	const removeAdminMutationResult = useMutation(removeAdminMutation());
 
 	return (
-		<button
-			type="button"
+		<Button
+			unstyled
 			aria-label={`Remove ${admin.name}`}
 			disabled={removeAdminMutationResult.isPending}
 			className="text-crediblis-red disabled:opacity-50"
@@ -338,7 +337,7 @@ function RemoveAdminButton(props: { admin: Admin }) {
 			}
 		>
 			<IconBox icon="lucide:trash" className="size-4" />
-		</button>
+		</Button>
 	);
 }
 

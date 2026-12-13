@@ -1,3 +1,4 @@
+import { tw } from "@zayne-labs/toolkit-core";
 import { Toaster as Sonner } from "sonner";
 import { IconBox } from "@/components/common/IconBox";
 import { cnJoin } from "@/lib/utils/cn";
@@ -5,9 +6,9 @@ import { cnJoin } from "@/lib/utils/cn";
 type ToasterProps = React.ComponentProps<typeof Sonner>;
 
 const toastIconDetails = {
-	error: { className: "bg-crediblis-red", icon: "lucide:triangle-exclamation-point" },
-	info: { className: "bg-crediblis-teal-normal", icon: "lucide:info" },
-	success: { className: "bg-crediblis-green-normal", icon: "lucide:check" },
+	error: { className: tw`bg-crediblis-red`, icon: "lucide:triangle-exclamation-point" },
+	info: { className: tw`bg-crediblis-teal-normal`, icon: "lucide:info" },
+	success: { className: tw`bg-crediblis-green-normal`, icon: "lucide:check" },
 } as const;
 
 function ToastIcon(props: { type: keyof typeof toastIconDetails }) {

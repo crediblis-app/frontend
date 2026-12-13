@@ -1,3 +1,4 @@
+import { tw } from "@zayne-labs/toolkit-core";
 import { useAnimationInterval } from "@zayne-labs/toolkit-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
@@ -73,7 +74,7 @@ function BrandLoader(props: { children: React.ReactNode; className?: string }) {
 	);
 }
 
-const statusTextClasses = "text-[13px]/5 font-medium tracking-[0.02em] text-crediblis-grey-normal";
+const statusTextClasses = tw`text-[13px]/5 font-medium tracking-[0.02em] text-crediblis-grey-normal`;
 
 // == Server-rendered as the `pendingComponent` of `ssr: false` layouts, so it must animate with CSS alone
 export function SplashScreen() {

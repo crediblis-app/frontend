@@ -46,14 +46,14 @@ function VerifyEmailForm(props: VerifyEmailFormProps) {
 				autoComplete="one-time-code"
 			/>
 
-			<button
-				type="button"
+			<Button
+				unstyled
 				className="mt-6 w-fit text-[14px] text-crediblis-grey-dark-hover hover:underline
 					lg:text-[16px]"
 				onClick={handleResendCode}
 			>
 				Resend Code
-			</button>
+			</Button>
 
 			<Button
 				type="submit"

@@ -58,6 +58,7 @@ Apply these conventions to all changes unless a more specific `AGENTS.md` exists
    - One condition with a fallback: `Show.Root` + `Show.Fallback`, written positively.
    - Two or more states: `Switch.Root` + `Switch.Match` + `Switch.Default`. Pass a possibly missing value as `when` and use the function child to receive it narrowed.
 - In `src/pages`, use `For` / `ForWithWrapper` (`as="nav"` etc. for the wrapper), not JSX `.map()`. Pass a count to `For` instead of `Array.from`.
+- No raw `<button>` outside `src/components/ui` primitives: use `Button`, with `unstyled` for text or icon buttons that don't take a button variant. `Button` already defaults `type="button"`.
 - Standalone inputs (search) use `Form.InputGroup` with `Form.InputPrimitive`; never render `Form.Input` outside field context.
 
 ## Markup And Styling
@@ -68,7 +69,8 @@ Apply these conventions to all changes unless a more specific `AGENTS.md` exists
 - Use pixel values for arbitrary sizes (`text-[14px]`, `rounded-[24px]`); no rem.
 - Colors come from the `crediblis-*` tokens in `tailwind.css`, named after the Figma styles (`bg-crediblis-teal-normal`). Only colors used in the designs are defined; add a token when a new screen uses one. Write token values as `hsl(h, s%, l%)`.
 - Body text is `grey-normal`, headings `grey-dark-hover`. Font is Poppins (variable, self-hosted).
-- `cnJoin` for conditional class lists, `cnMerge` when caller overrides must merge. Class strings stored outside JSX use the `tw` tagged template.
+- `cnJoin` for conditional class lists, `cnMerge` when caller overrides must merge.
+- A Tailwind class string lives in exactly one of three places: directly in a `className`/`classNames` prop, inside a `cnJoin`/`cnMerge` (or `tv`) call, or in a `tw` tagged template. Never a bare string in an object, array or variable (`{ className: "max-lg:col-span-2" }`, `const classes = "..."`): write `tw\`max-lg:col-span-2\`` so tooling sorts and checks it.
 - Don't pass `className` and `classNames` to the same component.
 - No decorative shadows, gradients or transitions without a design reason.
 - Use the existing breakpoints (`sm` 480, `md` 768, `lg` 1000, `xl` 1280). Check layouts at mobile and desktop sizes.
@@ -76,6 +78,7 @@ Apply these conventions to all changes unless a more specific `AGENTS.md` exists
 ## Comments
 
 - Comment only what the code can't say: a non-obvious reason, an ordering rule, a required eslint-disable reason. No placeholders or restating the code.
+- Don't annotate deliberate exceptions to these conventions that are already understood, such as `.map` instead of `For` inside animate-ui `TabsAnimated.ContentList` (it reads its direct children's `value`). Just write the code.
 - Prefixes: `// ==` explanation, `// NOTE -` important note, `// TODO -` pending work.
 
 ## Final Review

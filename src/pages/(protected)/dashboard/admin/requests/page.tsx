@@ -38,7 +38,11 @@ const requestTabs = requestTabValues.map((value) => {
 
 	const label = value === "all" ? "All" : requestStatusDetails[value].tabLabel;
 
-	return { label: `${label} (${requests.length})`, requests, value };
+	return {
+		label: `${label} (${requests.length})`,
+		requests,
+		value,
+	};
 });
 
 function AdminRequestsPage() {
@@ -76,7 +80,6 @@ function AdminRequestsPage() {
 					</DashboardTabsList>
 
 					<TabsAnimated.ContentList className="lg:mt-2">
-						{/* NOTE - `.map` instead of `For`: animate-ui's TabsContents reads the `value` prop of its direct children to find the active pane */}
 						{requestTabs.map((tab) => (
 							<TabsAnimated.Content key={tab.value} value={tab.value}>
 								<RequestList requests={tab.requests} />

@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { IconBox } from "@/components/common/IconBox";
+import { Button } from "@/components/ui";
 import { Main } from "@/pages/-components/Main";
 import { professionalProfile } from "../-constants/appointments";
 import { ProfessionalProfileDetails } from "../../-components/ProfessionalProfileDetails";
@@ -23,15 +24,15 @@ function ProfessionalProfilePage() {
 
 				<ProfessionalProfileDetails professional={professionalProfile} className="mt-6 lg:mt-8" />
 
-				<button
-					type="button"
+				<Button
+					unstyled
 					className="mt-6 flex w-fit items-center gap-2 text-[14px] text-crediblis-red lg:mt-8
 						lg:text-[16px]"
 					onClick={handleLogout}
 				>
 					Log out
 					<IconBox icon="lucide:log-out" className="size-4 lg:size-5" />
-				</button>
+				</Button>
 			</section>
 		</Main>
 	);

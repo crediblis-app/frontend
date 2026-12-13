@@ -1,3 +1,4 @@
+import { tw } from "@zayne-labs/toolkit-core";
 import { For } from "@/components/common/for";
 import { ImageResponsive } from "@/components/common/Image";
 import { Card } from "@/components/ui";
@@ -12,9 +13,9 @@ function ProfessionalCard(props: ProfessionalCardProps) {
 	const { action, professional } = props;
 
 	const details = [
-		{ className: "max-lg:col-span-2", label: "Workplace", value: professional.workplace },
+		{ className: tw`max-lg:col-span-2`, label: "Workplace", value: professional.workplace },
 		{
-			className: "max-lg:col-span-2",
+			className: tw`max-lg:col-span-2`,
 			label: "Work Experience",
 			value: `${professional.experienceYears} years`,
 		},

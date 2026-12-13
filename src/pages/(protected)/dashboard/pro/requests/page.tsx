@@ -91,7 +91,6 @@ function ProfessionalRequestsPage() {
 				</DashboardTabsList>
 
 				<TabsAnimated.ContentList>
-					{/* NOTE - `.map` instead of `For`: animate-ui's TabsContents reads the `value` prop of its direct children to find the active pane */}
 					{appointmentTabs.map((tab) => (
 						<TabsAnimated.Content key={tab.value} value={tab.value}>
 							<AppointmentList appointments={tab.appointments} onAccept={handleAccept} />

@@ -88,8 +88,8 @@ function PaymentReceipt(props: { requestId: string }) {
 													&& formatBytes(uploadedReceipt.file.size, 1)}
 											</p>
 
-											<button
-												type="button"
+											<Button
+												unstyled
 												aria-label="Remove receipt"
 												onClick={() => actions.removeFile({ fileStateOrID: uploadedReceipt })}
 											>
@@ -97,7 +97,7 @@ function PaymentReceipt(props: { requestId: string }) {
 													icon="lucide:x"
 													className="size-6 text-crediblis-grey-dark-hover"
 												/>
-											</button>
+											</Button>
 										</div>
 
 										<SectionHeading
