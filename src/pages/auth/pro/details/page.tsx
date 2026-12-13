@@ -95,7 +95,7 @@ function ProfessionalDetailsPage() {
 				step={{ count: 2, index: 1 }}
 			/>
 
-			<Form.Root form={form} onSubmit={(event) => void onSubmit(event)} className="mt-6 gap-0">
+			<Form.Root form={form} onSubmit={(event) => void onSubmit(event)} className="mt-6">
 				<div className="grid gap-4 lg:grid-cols-2 lg:gap-x-8 lg:gap-y-6">
 					<ComboboxField
 						control={form.control}

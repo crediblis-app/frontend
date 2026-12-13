@@ -1,3 +1,4 @@
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, stripSearchParams } from "@tanstack/react-router";
 import { z } from "zod";
 import { TabsAnimated } from "@/components/animated/ui";
@@ -5,14 +6,11 @@ import { For, ForWithWrapper } from "@/components/common/for";
 import { IconBox } from "@/components/common/IconBox";
 import { NavLink } from "@/components/common/NavLink";
 import { Show } from "@/components/common/show";
+import { REQUEST_STATUS } from "@/lib/constants/requestStatus";
+import { patientRequestsQuery, type PatientRequestsQueryResultType } from "@/lib/react-query/queryOptions";
 import { formatDate } from "@/lib/utils/formatters";
 import { Main } from "@/pages/-components/Main";
-import {
-	patientRequests,
-	REQUEST_STATUS,
-	requestStatusDetails,
-	type PatientRequest,
-} from "../-constants/requests";
+import { requestStatusDetails } from "../-constants/requests";
 import { DashboardTabsList, DashboardTabsTrigger } from "../../-components/DashboardTabs";
 
 const requestTabValues = [
@@ -29,24 +27,29 @@ export const Route = createFileRoute("/(protected)/dashboard/admin/requests/")({
 		status: z.enum(requestTabValues).default("all").catch("all"),
 	}),
 	search: { middlewares: [stripSearchParams({ status: "all" })] },
+	loader: ({ context }) => context.queryClient.query({ ...patientRequestsQuery(), staleTime: "static" }),
 });
 /* eslint-enable perfectionist/sort-objects */
 
-const requestTabs = requestTabValues.map((value) => {
-	const requests =
-		value === "all" ? patientRequests : patientRequests.filter((request) => request.status === value);
-
-	const label = value === "all" ? "All" : requestStatusDetails[value].tabLabel;
-
-	return {
-		label: `${label} (${requests.length})`,
-		requests,
-		value,
-	};
-});
-
 function AdminRequestsPage() {
 	const { status } = Route.useSearch();
+
+	const patientRequestsQueryResult = useSuspenseQuery(patientRequestsQuery());
+
+	const requestTabs = requestTabValues.map((value) => {
+		const requests =
+			value === "all" ?
+				patientRequestsQueryResult.data
+			:	patientRequestsQueryResult.data.filter((request) => request.status === value);
+
+		const label = value === "all" ? "All" : requestStatusDetails[value].tabLabel;
+
+		return {
+			label: `${label} (${requests.length})`,
+			requests,
+			value,
+		};
+	});
 
 	const navigate = Route.useNavigate();
 
@@ -92,7 +95,7 @@ function AdminRequestsPage() {
 	);
 }
 
-function RequestList(props: { requests: PatientRequest[] }) {
+function RequestList(props: { requests: PatientRequestsQueryResultType }) {
 	const { requests } = props;
 
 	return (
@@ -115,7 +118,7 @@ function RequestList(props: { requests: PatientRequest[] }) {
 	);
 }
 
-function RequestListItem(props: { request: PatientRequest }) {
+function RequestListItem(props: { request: PatientRequestsQueryResultType[number] }) {
 	const { request } = props;
 
 	const statusDetails = requestStatusDetails[request.status];

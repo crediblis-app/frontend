@@ -1,3 +1,4 @@
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, stripSearchParams } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -5,11 +6,12 @@ import { BackLink } from "@/components/common/BackLink";
 import { ForWithWrapper } from "@/components/common/for";
 import { Show } from "@/components/common/show";
 import { Button } from "@/components/ui";
+import { professionByService } from "@/lib/constants/professions";
+import { patientRequestQuery } from "@/lib/react-query/queryOptions";
 import { Main } from "@/pages/-components/Main";
 import { DashboardSearch } from "@/pages/(protected)/dashboard/-components/DashboardSearch";
 import { ProfessionalCard } from "../../../-components/ProfessionalCard";
-import { professionals, professionByService } from "../../../-constants/professionals";
-import { getPatientRequest } from "../../../-constants/requests";
+import { professionals } from "../../../-constants/professionals";
 
 /* eslint-disable perfectionist/sort-objects -- TanStack Router infers types from option order */
 export const Route = createFileRoute("/(protected)/dashboard/admin/requests/$requestId/assign/")({
@@ -18,16 +20,18 @@ export const Route = createFileRoute("/(protected)/dashboard/admin/requests/$req
 		query: z.string().default("").catch(""),
 	}),
 	search: { middlewares: [stripSearchParams({ query: "" })] },
-	loader: ({ params }) => getPatientRequest(params.requestId),
+	loader: ({ context, params }) =>
+		context.queryClient.query({ ...patientRequestQuery(params.requestId), staleTime: "static" }),
 });
 /* eslint-enable perfectionist/sort-objects */
 
 function AssignProfessionalPage() {
-	const request = Route.useLoaderData();
+	const { requestId } = Route.useParams();
 	const { query } = Route.useSearch();
 	const navigate = Route.useNavigate();
+	const patientRequestQueryResult = useSuspenseQuery(patientRequestQuery(requestId));
 
-	const profession = professionByService[request.service];
+	const profession = professionByService[patientRequestQueryResult.data.service];
 
 	const matchingProfessionals = professionals.filter(
 		(professional) =>
@@ -37,13 +41,18 @@ function AssignProfessionalPage() {
 
 	// TODO - Replace with the assign-professional mutation once the backend exists
 	const handleAssign = (professionalName: string) => {
-		toast.success(`${professionalName} has been assigned to ${request.patientName}`);
+		toast.success(
+			`${professionalName} has been assigned to ${patientRequestQueryResult.data.patientName}`
+		);
 		void navigate({ to: "/dashboard/admin/requests" });
 	};
 
 	return (
 		<Main className="gap-6">
-			<BackLink to="/dashboard/admin/requests/$requestId" params={{ requestId: request.id }} />
+			<BackLink
+				to="/dashboard/admin/requests/$requestId"
+				params={{ requestId: patientRequestQueryResult.data.id }}
+			/>
 
 			<DashboardSearch
 				placeholder="Search professional by name"

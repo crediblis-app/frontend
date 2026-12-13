@@ -36,7 +36,7 @@ function VerifyEmailForm(props: VerifyEmailFormProps) {
 	};
 
 	return (
-		<Form.Root form={form} onSubmit={(event) => void onSubmit(event)} className="mt-6 gap-0">
+		<Form.Root form={form} onSubmit={(event) => void onSubmit(event)} className="mt-6">
 			<InputField
 				control={form.control}
 				name="code"
@@ -47,7 +47,7 @@ function VerifyEmailForm(props: VerifyEmailFormProps) {
 			/>
 
 			<Button
-				unstyled
+				unstyled={true}
 				className="mt-6 w-fit text-[14px] text-crediblis-grey-dark-hover hover:underline
 					lg:text-[16px]"
 				onClick={handleResendCode}

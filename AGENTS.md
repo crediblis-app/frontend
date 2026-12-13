@@ -29,7 +29,7 @@ Apply these conventions to all changes unless a more specific `AGENTS.md` exists
 - Auth and role guards belong in `beforeLoad` on the layout that owns the boundary: the session guard on `(protected)/layout.tsx`, role checks on each role layout. Throw `redirect(...)`.
 - Router-wide defaults (`defaultErrorComponent`, `defaultNotFoundComponent`, preload settings) live in `src/router.tsx`.
 - Use `NavLinkEphemeral` (wrapping a `Button`) for declarative navigation instead of button-driven `navigate` calls. Link or navigation data defined outside JSX (nav items, back links, redirect targets shared with `navigate`) always goes through `linkOptions`; never a plain or `as const` object.
-- Server data goes through `queryOptions`/`mutationOptions` in `src/lib/react-query`. Routes prefetch in `loader` with `context.queryClient.query({ ...someQuery(), staleTime: "static" })` and components read with `useSuspenseQuery`. Until an endpoint exists, the `queryFn`/`mutationFn` calls `src/lib/api/mockApi.ts`, never inline dummy data in a page.
+- Server data goes through `queryOptions`/`mutationOptions` in `src/lib/react-query`. Routes prefetch in `loader` with `context.queryClient.query({ ...someQuery(), staleTime: "static" })` and components read with `useSuspenseQuery`. Name the result after its query and read `.data` from it (`const professionalQueryResult = useSuspenseQuery(professionalQuery(id))`, `useMutation` → `...MutationResult`); don't destructure `{ data: x }`. Until an endpoint exists, the `queryFn`/`mutationFn` calls `src/lib/api/mockApi.ts`, never inline dummy data in a page.
 - Tables use the TanStack Table data-table (`useDataTable`, `createDataTableColumnHelper`, `DashboardDataTable`), with column defs and `globalFilter`/column filters, not hand-built rows or manual filtering.
 - Route-owned URL state (search, filters, tabs) uses the route's `validateSearch` and typed search params, not hand-built query strings or React state.
 
@@ -58,14 +58,14 @@ Apply these conventions to all changes unless a more specific `AGENTS.md` exists
    - One condition with a fallback: `Show.Root` + `Show.Fallback`, written positively.
    - Two or more states: `Switch.Root` + `Switch.Match` + `Switch.Default`. Pass a possibly missing value as `when` and use the function child to receive it narrowed.
 - In `src/pages`, use `For` / `ForWithWrapper` (`as="nav"` etc. for the wrapper), not JSX `.map()`. Pass a count to `For` instead of `Array.from`.
-- No raw `<button>` outside `src/components/ui` primitives: use `Button`, with `unstyled` for text or icon buttons that don't take a button variant. `Button` already defaults `type="button"`.
+- No raw `<button>` outside `src/components/ui` primitives: use `Button`, with `unstyled={true}` for text or icon buttons that don't take a button variant. `Button` already defaults `type="button"`.
 - Standalone inputs (search) use `Form.InputGroup` with `Form.InputPrimitive`; never render `Form.Input` outside field context.
 
 ## Markup And Styling
 
 - Use semantic elements: `header`, `main`, `section` (with a heading), `article`, `nav`, `footer`, `ul`/`li`. Don't use `section` as a layout wrapper.
 - Use `Card` only for genuinely card-like content.
-- Prefer parent `gap-*`; use `mt-*` for a single extra separation. No `space-*`.
+- Prefer parent `gap-*`; use `mt-*` for a single extra separation. When more than one child would carry the same (or nearly the same) `mt-*`, move it to the parent's `gap-*`, wrapping those children in a flex column if needed, and keep `mt-*` only for the difference on a child that needs more room. No `space-*`.
 - Use pixel values for arbitrary sizes (`text-[14px]`, `rounded-[24px]`); no rem.
 - Colors come from the `crediblis-*` tokens in `tailwind.css`, named after the Figma styles (`bg-crediblis-teal-normal`). Only colors used in the designs are defined; add a token when a new screen uses one. Write token values as `hsl(h, s%, l%)`.
 - Body text is `grey-normal`, headings `grey-dark-hover`. Font is Poppins (variable, self-hosted).

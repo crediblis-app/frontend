@@ -48,7 +48,7 @@
 		"@zayne-labs/toolkit-core": "^0.13.5",
 		"@zayne-labs/toolkit-react": "^0.13.5",
 		"@zayne-labs/toolkit-type-helpers": "^0.13.5",
-		"@zayne-labs/ui-react": "^0.13.1",
+		"@zayne-labs/ui-react": "^0.13.3",
 		"cmdk": "^1.1.1",
 		"date-fns": "^4.4.0",
 		"embla-carousel-react": "^8.6.0",

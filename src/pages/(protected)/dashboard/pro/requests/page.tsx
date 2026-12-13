@@ -1,5 +1,5 @@
+import { useMutation, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, stripSearchParams } from "@tanstack/react-router";
-import { useState } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
 import { TabsAnimated } from "@/components/animated/ui";
@@ -7,13 +7,11 @@ import { For, ForWithWrapper } from "@/components/common/for";
 import { NavLinkEphemeral } from "@/components/common/NavLink";
 import { Show } from "@/components/common/show";
 import { Button } from "@/components/ui";
+import { APPOINTMENT_STATUS } from "@/lib/constants/appointmentStatus";
+import { acceptAppointmentMutation } from "@/lib/react-query/mutationOptions";
+import { appointmentsQuery, type AppointmentsQueryResultType } from "@/lib/react-query/queryOptions";
 import { Main } from "@/pages/-components/Main";
-import {
-	APPOINTMENT_STATUS,
-	appointmentStatusDetails,
-	appointments as initialAppointments,
-	type Appointment,
-} from "../-constants/appointments";
+import { appointmentStatusDetails } from "../-constants/appointments";
 import { DashboardTabsList, DashboardTabsTrigger } from "../../-components/DashboardTabs";
 import { RequestDetails } from "../../-components/RequestDetails";
 
@@ -29,6 +27,7 @@ export const Route = createFileRoute("/(protected)/dashboard/pro/requests/")({
 			.catch(APPOINTMENT_STATUS.PENDING),
 	}),
 	search: { middlewares: [stripSearchParams({ status: APPOINTMENT_STATUS.PENDING })] },
+	loader: ({ context }) => context.queryClient.query({ ...appointmentsQuery(), staleTime: "static" }),
 });
 /* eslint-enable perfectionist/sort-objects */
 
@@ -37,11 +36,14 @@ function ProfessionalRequestsPage() {
 
 	const navigate = Route.useNavigate();
 
-	// TODO - Replace with the appointments query and accept mutation once the backend exists
-	const [appointments, setAppointments] = useState(initialAppointments);
+	const appointmentsQueryResult = useSuspenseQuery(appointmentsQuery());
+
+	const acceptAppointmentMutationResult = useMutation(acceptAppointmentMutation());
 
 	const appointmentTabs = appointmentTabValues.map((value) => {
-		const tabAppointments = appointments.filter((appointment) => appointment.status === value);
+		const tabAppointments = appointmentsQueryResult.data.filter(
+			(appointment) => appointment.status === value
+		);
 
 		return {
 			appointments: tabAppointments,
@@ -51,19 +53,15 @@ function ProfessionalRequestsPage() {
 	});
 
 	const handleAccept = (appointmentId: string) => {
-		setAppointments((prev) =>
-			prev.map((appointment) =>
-				appointment.id === appointmentId ?
-					{ ...appointment, status: APPOINTMENT_STATUS.ACCEPTED }
-				:	appointment
-			)
-		);
+		acceptAppointmentMutationResult.mutate(appointmentId, {
+			onSuccess: () => {
+				toast.success("Appointment accepted", {
+					description: "The patient's phone number is now visible.",
+				});
 
-		toast.success("Appointment accepted", {
-			description: "The patient's phone number is now visible.",
+				void navigate({ replace: true, search: { status: APPOINTMENT_STATUS.ACCEPTED } });
+			},
 		});
-
-		void navigate({ replace: true, search: { status: APPOINTMENT_STATUS.ACCEPTED } });
 	};
 
 	return (
@@ -103,7 +101,7 @@ function ProfessionalRequestsPage() {
 }
 
 type AppointmentListProps = {
-	appointments: Appointment[];
+	appointments: AppointmentsQueryResultType;
 	onAccept: (appointmentId: string) => void;
 };
 
@@ -113,13 +111,11 @@ function AppointmentList(props: AppointmentListProps) {
 	return (
 		<Show.Root when={appointments.length > 0}>
 			<ForWithWrapper
-				as="ul"
+				as="div"
 				className="flex flex-col gap-4 lg:gap-8"
 				each={appointments}
 				renderItem={(appointment) => (
-					<li key={appointment.id}>
-						<AppointmentCard appointment={appointment} onAccept={onAccept} />
-					</li>
+					<AppointmentCard key={appointment.id} appointment={appointment} onAccept={onAccept} />
 				)}
 			/>
 
@@ -135,7 +131,10 @@ function AppointmentList(props: AppointmentListProps) {
 	);
 }
 
-function AppointmentCard(props: { appointment: Appointment; onAccept: AppointmentListProps["onAccept"] }) {
+function AppointmentCard(props: {
+	appointment: AppointmentsQueryResultType[number];
+	onAccept: AppointmentListProps["onAccept"];
+}) {
 	const { appointment, onAccept } = props;
 
 	const isPending = appointment.status === APPOINTMENT_STATUS.PENDING;

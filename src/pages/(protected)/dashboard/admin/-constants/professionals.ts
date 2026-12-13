@@ -1,5 +1,4 @@
 import { professional } from "@/assets/images/admin";
-import type { Profession } from "@/lib/constants/professions";
 
 // TODO - Replace with the professionals query once the backend exists
 export const professionals = [
@@ -66,9 +65,3 @@ export const professionals = [
 ];
 
 export type Professional = (typeof professionals)[number];
-
-export const professionByService = {
-	"Medical Consultation": "Medical Consultant",
-	"Nursing Care": "Nurse",
-	Physiotherapy: "Physiotherapist",
-} satisfies Record<string, Profession>;

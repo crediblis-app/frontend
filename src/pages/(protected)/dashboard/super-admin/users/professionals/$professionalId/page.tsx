@@ -32,25 +32,28 @@ const professionalsTabLinkOptions = linkOptions({
 function SuperAdminProfessionalPage() {
 	const { professionalId } = Route.useParams();
 
-	const { data: professional } = useSuspenseQuery(professionalQuery(professionalId));
+	const professionalQueryResult = useSuspenseQuery(professionalQuery(professionalId));
 
-	const isPending = professional.status === PROFESSIONAL_STATUS.PENDING;
+	const isPending = professionalQueryResult.data.status === PROFESSIONAL_STATUS.PENDING;
 
 	return (
 		<Main className="gap-6 lg:gap-8">
 			<div className="flex items-center justify-between gap-4">
 				<BackLink {...professionalsTabLinkOptions} />
-				{!isPending && <ProfessionalActionsMenu professional={professional} />}
+				{!isPending && <ProfessionalActionsMenu professional={professionalQueryResult.data} />}
 			</div>
 
 			<section className="rounded-[24px] bg-crediblis-white px-7 py-11 lg:px-13 lg:py-14">
 				<h2 className="sr-only">Professional details</h2>
-				<ProfessionalProfileDetails professional={professional} hideDateOfBirthOnMobile={true} />
+				<ProfessionalProfileDetails
+					professional={professionalQueryResult.data}
+					hideDateOfBirthOnMobile={true}
+				/>
 			</section>
 
-			<ProfessionalDocument certificate={professional.certificate} />
+			<ProfessionalDocument certificate={professionalQueryResult.data.certificate} />
 
-			{isPending && <ApplicationReviewActions professional={professional} />}
+			{isPending && <ApplicationReviewActions professional={professionalQueryResult.data} />}
 		</Main>
 	);
 }

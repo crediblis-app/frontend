@@ -13,7 +13,6 @@ const professionalNavItems = [
 		label: "Requests",
 		linkOptions: linkOptions({ to: "/dashboard/pro/requests" }),
 	},
-	// NOTE - Not in the Figma, which shows the profile screen but no way to reach it
 	{
 		icon: "lucide:user",
 		label: "Profile",

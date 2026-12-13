@@ -44,7 +44,7 @@ function ProfessionalSignUpPage() {
 				step={{ count: 2, index: 0 }}
 			/>
 
-			<Form.Root form={form} onSubmit={(event) => void onSubmit(event)} className="mt-6 gap-0">
+			<Form.Root form={form} onSubmit={(event) => void onSubmit(event)} className="mt-6">
 				<div className="flex flex-col gap-4 lg:gap-6">
 					<InputField
 						control={form.control}

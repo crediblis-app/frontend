@@ -19,15 +19,17 @@ function ProfessionalProfilePage() {
 
 	return (
 		<Main>
-			<section className="flex flex-col rounded-[24px] bg-crediblis-white px-7 py-11 lg:px-13 lg:py-14">
+			<section
+				className="flex flex-col gap-6 rounded-[24px] bg-crediblis-white px-7 py-11 lg:gap-8 lg:px-13
+					lg:py-14"
+			>
 				<h2 className="text-[16px]/6 font-semibold lg:text-[24px]/8">Profile</h2>
 
-				<ProfessionalProfileDetails professional={professionalProfile} className="mt-6 lg:mt-8" />
+				<ProfessionalProfileDetails professional={professionalProfile} />
 
 				<Button
-					unstyled
-					className="mt-6 flex w-fit items-center gap-2 text-[14px] text-crediblis-red lg:mt-8
-						lg:text-[16px]"
+					unstyled={true}
+					className="flex w-fit items-center gap-2 text-[14px] text-crediblis-red lg:text-[16px]"
 					onClick={handleLogout}
 				>
 					Log out

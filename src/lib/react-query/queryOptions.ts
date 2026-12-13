@@ -48,3 +48,43 @@ export const professionalQuery = (professionalId: string) => {
 export type ProfessionalQueryResultType = Awaited<
 	ReturnType<NonNullable<ReturnType<typeof professionalQuery>["select"]>>
 >;
+
+export const patientRequestsQuery = () => {
+	return queryOptions({
+		queryFn: () => mockApi.getPatientRequests(),
+		queryKey: ["requests"],
+		select: (data) => data.data,
+	});
+};
+
+export type PatientRequestsQueryResultType = Awaited<
+	ReturnType<NonNullable<ReturnType<typeof patientRequestsQuery>["select"]>>
+>;
+
+export const patientRequestQuery = (requestId: string) => {
+	return queryOptions({
+		queryFn: () => mockApi.getPatientRequest(requestId),
+		queryKey: ["requests", requestId],
+		select: (data) => data.data,
+	});
+};
+
+export const appointmentsQuery = () => {
+	return queryOptions({
+		queryFn: () => mockApi.getAppointments(),
+		queryKey: ["appointments"],
+		select: (data) => data.data,
+	});
+};
+
+export type AppointmentsQueryResultType = Awaited<
+	ReturnType<NonNullable<ReturnType<typeof appointmentsQuery>["select"]>>
+>;
+
+export const appointmentQuery = (appointmentId: string) => {
+	return queryOptions({
+		queryFn: () => mockApi.getAppointment(appointmentId),
+		queryKey: ["appointments", appointmentId],
+		select: (data) => data.data,
+	});
+};

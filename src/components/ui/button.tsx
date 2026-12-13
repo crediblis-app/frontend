@@ -131,8 +131,7 @@ const buttonVariants = tv({
 			"primary-outline":
 				"border-crediblis-teal-normal bg-crediblis-teal-light text-crediblis-teal-normal",
 
-			"secondary-outline":
-				"border-crediblis-grey-light-active bg-crediblis-white text-crediblis-grey-normal",
+			"secondary-outline": "border-crediblis-grey-light-active text-crediblis-grey-normal",
 		},
 
 		withInteractions: {

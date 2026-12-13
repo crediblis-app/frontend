@@ -53,38 +53,38 @@ function SuperAdminUsersPage() {
 	const { query, tab } = Route.useSearch();
 	const navigate = Route.useNavigate();
 
-	const { data: patients } = useSuspenseQuery(patientsQuery());
-	const { data: admins } = useSuspenseQuery(adminsQuery());
-	const { data: professionals } = useSuspenseQuery(professionalsQuery());
+	const patientsQueryResult = useSuspenseQuery(patientsQuery());
+	const adminsQueryResult = useSuspenseQuery(adminsQuery());
+	const professionalsQueryResult = useSuspenseQuery(professionalsQuery());
 
 	const [isAddAdminOpen, setIsAddAdminOpen] = useState(false);
 
 	const userTabs = [
 		{
-			content: <PatientsTable patients={patients} query={query} />,
-			label: `Patients (${patients.length})`,
+			content: <PatientsTable patients={patientsQueryResult.data} query={query} />,
+			label: `Patients (${patientsQueryResult.data.length})`,
 			value: "patients",
 		},
 		{
 			content: (
 				<div className="flex flex-col gap-6">
 					{isAddAdminOpen && <AddAdminForm onClose={() => setIsAddAdminOpen(false)} />}
-					<AdminsTable admins={admins} query={query} />
+					<AdminsTable admins={adminsQueryResult.data} query={query} />
 				</div>
 			),
-			label: `Admin (${admins.length})`,
+			label: `Admin (${adminsQueryResult.data.length})`,
 			value: "admins",
 		},
 		{
-			content: <ProfessionalsTable professionals={professionals} query={query} />,
-			label: `Professionals (${professionals.length})`,
+			content: <ProfessionalsTable professionals={professionalsQueryResult.data} query={query} />,
+			label: `Professionals (${professionalsQueryResult.data.length})`,
 			value: "professionals",
 		},
 	] satisfies Array<{ content: React.ReactNode; label: string; value: (typeof userTabValues)[number] }>;
 
 	const addAdminButton = (
 		<Button
-			theme={isAddAdminOpen ? "primary-outline" : "none"}
+			theme={isAddAdminOpen ? "primary-outline" : "secondary-outline"}
 			size="none"
 			aria-expanded={isAddAdminOpen}
 			className={cnJoin(
@@ -326,7 +326,7 @@ function RemoveAdminButton(props: { admin: Admin }) {
 
 	return (
 		<Button
-			unstyled
+			unstyled={true}
 			aria-label={`Remove ${admin.name}`}
 			disabled={removeAdminMutationResult.isPending}
 			className="text-crediblis-red disabled:opacity-50"

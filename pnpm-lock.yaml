@@ -249,8 +249,8 @@ importers:
         specifier: ^0.13.5
         version: 0.13.5
       '@zayne-labs/ui-react':
-        specifier: ^0.13.1
-        version: 0.13.1(react-dom@19.3.1(react@19.3.1))(react-hook-form@7.93.0(@types/react@19.3.3)(react@19.3.1))(react@19.3.1)(tailwind-merge@3.7.3)(tailwindcss@4.3.5)(zustand@5.1.0(@types/react@19.3.3)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)))
+        specifier: ^0.13.3
+        version: 0.13.3(react-dom@19.3.1(react@19.3.1))(react-hook-form@7.93.0(@types/react@19.3.3)(react@19.3.1))(react@19.3.1)(tailwind-merge@3.7.3)(tailwindcss@4.3.5)(zustand@5.1.0(@types/react@19.3.3)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)))
       cmdk:
         specifier: ^1.1.1
         version: 1.1.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -2943,8 +2943,8 @@ packages:
   '@zayne-labs/tsconfig@0.16.0':
     resolution: {integrity: sha512-O8B4fMQVx0Igs0AnPIgPfIHTud8ffpxHN2YsKhcmTYMPaiOlgh/UCGeKcwW9DWMonTyXTTxzDFhBG4nPnwggvg==}
 
-  '@zayne-labs/ui-react@0.13.1':
-    resolution: {integrity: sha512-XC1y0HBV4EFjOAPiqTz8PMeIVzBIzx5r67+vp0URFKMq5AsdMfn0GgmWhROS5pWRHffm/AdKxuo4j1xpwWeFQg==}
+  '@zayne-labs/ui-react@0.13.3':
+    resolution: {integrity: sha512-PaTse0tdZb5MOdlPAq00PFqABwTlr5x32hV8390Mte/peODTCdkqJFGzidwSi3p+YvaFTu8Pax9a5gXKvoywog==}
     engines: {node: '>=18.x'}
     peerDependencies:
       react: ^19.3.1
@@ -8103,7 +8103,7 @@ snapshots:
 
   '@zayne-labs/tsconfig@0.16.0': {}
 
-  '@zayne-labs/ui-react@0.13.1(react-dom@19.3.1(react@19.3.1))(react-hook-form@7.93.0(@types/react@19.3.3)(react@19.3.1))(react@19.3.1)(tailwind-merge@3.7.3)(tailwindcss@4.3.5)(zustand@5.1.0(@types/react@19.3.3)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)))':
+  '@zayne-labs/ui-react@0.13.3(react-dom@19.3.1(react@19.3.1))(react-hook-form@7.93.0(@types/react@19.3.3)(react@19.3.1))(react@19.3.1)(tailwind-merge@3.7.3)(tailwindcss@4.3.5)(zustand@5.1.0(@types/react@19.3.3)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)))':
     dependencies:
       '@zayne-labs/toolkit-core': 0.13.4
       '@zayne-labs/toolkit-react': 0.13.4(react@19.3.1)(tailwind-merge@3.7.3)(zustand@5.1.0(@types/react@19.3.3)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)))

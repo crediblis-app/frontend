@@ -59,3 +59,42 @@ export const removeProfessionalMutation = () => {
 		},
 	});
 };
+
+export const acceptPatientRequestMutation = () => {
+	return mutationOptions({
+		mutationFn: (requestId: string) => mockApi.acceptPatientRequest(requestId),
+		mutationKey: ["requests", "accept"],
+		onSuccess: (_data, _variables, _onMutateResult, context) => {
+			void context.client.invalidateQueries({ queryKey: ["requests"] });
+		},
+	});
+};
+
+export const acceptAppointmentMutation = () => {
+	return mutationOptions({
+		mutationFn: (appointmentId: string) => mockApi.acceptAppointment(appointmentId),
+		mutationKey: ["appointments", "accept"],
+		onSuccess: (_data, _variables, _onMutateResult, context) => {
+			void context.client.invalidateQueries({ queryKey: ["appointments"] });
+		},
+	});
+};
+
+export const declineAppointmentMutation = () => {
+	return mutationOptions({
+		mutationFn: (body: Parameters<typeof mockApi.declineAppointment>[0]) =>
+			mockApi.declineAppointment(body),
+		mutationKey: ["appointments", "decline"],
+		onSuccess: (_data, _variables, _onMutateResult, context) => {
+			void context.client.invalidateQueries({ queryKey: ["appointments"] });
+		},
+	});
+};
+
+export const uploadPaymentReceiptMutation = () => {
+	return mutationOptions({
+		mutationFn: (body: Parameters<typeof mockApi.uploadPaymentReceipt>[0]) =>
+			mockApi.uploadPaymentReceipt(body),
+		mutationKey: ["requests", "receipt", "upload"],
+	});
+};

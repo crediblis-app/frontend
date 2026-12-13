@@ -1,8 +1,10 @@
 import { notFound } from "@tanstack/react-router";
 import type { FileMeta } from "@zayne-labs/toolkit-core";
+import { APPOINTMENT_STATUS, type AppointmentStatus } from "@/lib/constants/appointmentStatus";
 import type { NigeriaState } from "@/lib/constants/nigeria";
 import { PROFESSIONAL_STATUS, type ProfessionalStatus } from "@/lib/constants/professionalStatus";
-import type { Profession } from "@/lib/constants/professions";
+import type { Profession, Service } from "@/lib/constants/professions";
+import { REQUEST_STATUS, type RequestStatus } from "@/lib/constants/requestStatus";
 
 // TODO - Delete this file once the backend exists: point each `queryFn`/`mutationFn` in
 // `@/lib/react-query` at `callBackendApiForQuery` instead. Responses mirror the backend's `{ data }` envelope.
@@ -106,11 +108,135 @@ const professionals = [
 	}
 >;
 
-const store = { admins, patients, professionals };
+const patientRequests = [
+	{
+		age: 32,
+		concern: "My back aches, and I cannot stand upright.",
+		date: "2026-11-17",
+		id: "1",
+		location: "Ikeja, Lagos",
+		patientName: "Chinedu Eze",
+		phoneNumber: "000 000 000 00",
+		preferredWorker: "None",
+		service: "Physiotherapy",
+		sex: "Female",
+		status: REQUEST_STATUS.PENDING_APPROVAL,
+	},
+	{
+		age: 32,
+		concern: "My back aches, and I cannot stand upright.",
+		date: "2026-11-15",
+		id: "2",
+		location: "Ikeja, Lagos",
+		patientName: "Ngozi Chikezie",
+		phoneNumber: "000 000 000 00",
+		preferredWorker: "None",
+		service: "Nursing Care",
+		sex: "Female",
+		status: REQUEST_STATUS.PENDING_APPROVAL,
+	},
+	{
+		age: 32,
+		concern: "My back aches, and I cannot stand upright.",
+		date: "2026-11-15",
+		id: "3",
+		location: "Ikeja, Lagos",
+		patientName: "Williams Christopher",
+		phoneNumber: "000 000 000 00",
+		preferredWorker: "None",
+		service: "Nursing Care",
+		sex: "Female",
+		status: REQUEST_STATUS.PENDING_PAYMENT,
+	},
+	{
+		age: 32,
+		concern: "My back aches, and I cannot stand upright.",
+		date: "2026-11-15",
+		id: "4",
+		location: "Ikeja, Lagos",
+		patientName: "Williams Christopher",
+		phoneNumber: "000 000 000 00",
+		preferredWorker: "None",
+		service: "Nursing Care",
+		sex: "Female",
+		status: REQUEST_STATUS.PENDING_PAYMENT,
+	},
+	{
+		age: 32,
+		concern: "My back aches, and I cannot stand upright.",
+		date: "2026-11-15",
+		id: "5",
+		location: "Ikeja, Lagos",
+		patientName: "Williams Christopher",
+		phoneNumber: "000 000 000 00",
+		preferredWorker: "None",
+		service: "Nursing Care",
+		sex: "Female",
+		status: REQUEST_STATUS.ASSIGNED,
+	},
+] satisfies Array<Record<string, unknown> & { service: Service; status: RequestStatus }>;
+
+const appointments = [
+	{
+		age: 32,
+		concern: "My back aches, and I cannot stand upright.",
+		date: "2026-11-15",
+		id: "1",
+		location: "Ikeja, Lagos",
+		patientName: "Williams Christopher",
+		phoneNumber: "000 000 000 00",
+		preferredWorker: "None",
+		service: "Nursing Care",
+		sex: "Female",
+		status: APPOINTMENT_STATUS.PENDING,
+	},
+	{
+		age: 32,
+		concern: "My back aches, and I cannot stand upright.",
+		date: "2026-11-15",
+		id: "2",
+		location: "Ikeja, Lagos",
+		patientName: "Williams Christopher",
+		phoneNumber: "000 000 000 00",
+		preferredWorker: "None",
+		service: "Nursing Care",
+		sex: "Female",
+		status: APPOINTMENT_STATUS.ACCEPTED,
+	},
+] satisfies Array<Record<string, unknown> & { status: AppointmentStatus }>;
+
+const store = {
+	admins,
+	appointments,
+	// == Widened so a request can move to any status, not only the one its seed entry starts with
+	patientRequests: patientRequests as Array<
+		Omit<(typeof patientRequests)[number], "status"> & { status: RequestStatus }
+	>,
+	patients,
+	professionals,
+};
 
 const respond = <TData>(data: TData) => Promise.resolve({ data });
 
 export const mockApi = {
+	acceptAppointment: (appointmentId: string) => {
+		store.appointments = store.appointments.map((appointment) =>
+			appointment.id === appointmentId ?
+				{ ...appointment, status: APPOINTMENT_STATUS.ACCEPTED }
+			:	appointment
+		);
+
+		return respond(null);
+	},
+
+	acceptPatientRequest: (requestId: string) => {
+		store.patientRequests = store.patientRequests.map((request) =>
+			request.id === requestId ? { ...request, status: REQUEST_STATUS.PENDING_PAYMENT } : request
+		);
+
+		return respond(null);
+	},
+
 	approveProfessional: (professionalId: string) => {
 		store.professionals = store.professionals.map((professional) =>
 			professional.id === professionalId ?
@@ -123,7 +249,42 @@ export const mockApi = {
 
 	deactivateProfessional: (_professionalId: string) => respond(null),
 
+	// == A declined appointment leaves the professional's list; the request goes back to the admin to reassign
+	declineAppointment: (body: { appointmentId: string; reason: string }) => {
+		store.appointments = store.appointments.filter(
+			(appointment) => appointment.id !== body.appointmentId
+		);
+
+		return respond(null);
+	},
+
 	getAdmins: () => respond(store.admins),
+
+	getAppointment: (appointmentId: string) => {
+		const appointment = store.appointments.find((item) => item.id === appointmentId);
+
+		if (!appointment) {
+			// eslint-disable-next-line ts-eslint/only-throw-error -- TanStack Router not-found errors are thrown
+			throw notFound();
+		}
+
+		return respond(appointment);
+	},
+
+	getAppointments: () => respond(store.appointments),
+
+	getPatientRequest: (requestId: string) => {
+		const request = store.patientRequests.find((item) => item.id === requestId);
+
+		if (!request) {
+			// eslint-disable-next-line ts-eslint/only-throw-error -- TanStack Router not-found errors are thrown
+			throw notFound();
+		}
+
+		return respond(request);
+	},
+
+	getPatientRequests: () => respond(store.patientRequests),
 
 	getPatients: () => respond(store.patients),
 
@@ -163,4 +324,6 @@ export const mockApi = {
 
 		return respond(null);
 	},
+
+	uploadPaymentReceipt: (_body: { receipt: File; requestId: string }) => respond(null),
 };
